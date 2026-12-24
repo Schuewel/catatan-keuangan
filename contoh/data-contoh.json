@@ -1,0 +1,3141 @@
+{
+ "aplikasi": "catatan-keuangan",
+ "versi": 1,
+ "dibuat": "2026-12-24T17:28:18.765Z",
+ "saldoAwal": 2500000,
+ "kategori": [
+  {
+   "id": "makan",
+   "jenis": "keluar",
+   "nama": "Makan",
+   "warna": "merah",
+   "anggaran": 1500000,
+   "urutan": 0
+  },
+  {
+   "id": "transportasi",
+   "jenis": "keluar",
+   "nama": "Transportasi",
+   "warna": "biru",
+   "anggaran": 400000,
+   "urutan": 1
+  },
+  {
+   "id": "belanja",
+   "jenis": "keluar",
+   "nama": "Belanja",
+   "warna": "ungu",
+   "anggaran": 500000,
+   "urutan": 2
+  },
+  {
+   "id": "tagihan",
+   "jenis": "keluar",
+   "nama": "Tagihan",
+   "warna": "oranye",
+   "anggaran": null,
+   "urutan": 3
+  },
+  {
+   "id": "kesehatan",
+   "jenis": "keluar",
+   "nama": "Kesehatan",
+   "warna": "toska",
+   "anggaran": null,
+   "urutan": 4
+  },
+  {
+   "id": "hiburan",
+   "jenis": "keluar",
+   "nama": "Hiburan",
+   "warna": "jambu",
+   "anggaran": 200000,
+   "urutan": 5
+  },
+  {
+   "id": "lainnya-keluar",
+   "jenis": "keluar",
+   "nama": "Lainnya",
+   "warna": "abu",
+   "anggaran": null,
+   "urutan": 6
+  },
+  {
+   "id": "gaji",
+   "jenis": "masuk",
+   "nama": "Gaji",
+   "warna": "hijau",
+   "anggaran": null,
+   "urutan": 7
+  },
+  {
+   "id": "bonus",
+   "jenis": "masuk",
+   "nama": "Bonus",
+   "warna": "zaitun",
+   "anggaran": null,
+   "urutan": 8
+  },
+  {
+   "id": "lainnya-masuk",
+   "jenis": "masuk",
+   "nama": "Lainnya",
+   "warna": "abu",
+   "anggaran": null,
+   "urutan": 9
+  }
+ ],
+ "transaksi": [
+  {
+   "id": "contoh-1",
+   "jenis": "masuk",
+   "nominal": 5000000,
+   "kategoriId": "gaji",
+   "tanggal": "2026-05-01",
+   "catatan": "Gaji bulanan",
+   "dibuat": 0
+  },
+  {
+   "id": "contoh-2",
+   "jenis": "keluar",
+   "nominal": 850000,
+   "kategoriId": "tagihan",
+   "tanggal": "2026-05-02",
+   "catatan": "Sewa kamar",
+   "dibuat": 1
+  },
+  {
+   "id": "contoh-3",
+   "jenis": "keluar",
+   "nominal": 180000,
+   "kategoriId": "tagihan",
+   "tanggal": "2026-05-05",
+   "catatan": "Listrik dan internet",
+   "dibuat": 2
+  },
+  {
+   "id": "contoh-4",
+   "jenis": "keluar",
+   "nominal": 61000,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-09",
+   "catatan": "Kopi",
+   "dibuat": 3
+  },
+  {
+   "id": "contoh-5",
+   "jenis": "keluar",
+   "nominal": 50500,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-17",
+   "catatan": "Kopi",
+   "dibuat": 4
+  },
+  {
+   "id": "contoh-6",
+   "jenis": "keluar",
+   "nominal": 52000,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-24",
+   "catatan": "Belanja sayur",
+   "dibuat": 5
+  },
+  {
+   "id": "contoh-7",
+   "jenis": "keluar",
+   "nominal": 48500,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-20",
+   "catatan": "Ayam geprek",
+   "dibuat": 6
+  },
+  {
+   "id": "contoh-8",
+   "jenis": "keluar",
+   "nominal": 25000,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-12",
+   "catatan": "Ayam geprek",
+   "dibuat": 7
+  },
+  {
+   "id": "contoh-9",
+   "jenis": "keluar",
+   "nominal": 49000,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-02",
+   "catatan": "Ayam geprek",
+   "dibuat": 8
+  },
+  {
+   "id": "contoh-10",
+   "jenis": "keluar",
+   "nominal": 37000,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-29",
+   "catatan": "Ayam geprek",
+   "dibuat": 9
+  },
+  {
+   "id": "contoh-11",
+   "jenis": "keluar",
+   "nominal": 18500,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-16",
+   "catatan": "",
+   "dibuat": 10
+  },
+  {
+   "id": "contoh-12",
+   "jenis": "keluar",
+   "nominal": 48500,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-20",
+   "catatan": "Belanja sayur",
+   "dibuat": 11
+  },
+  {
+   "id": "contoh-13",
+   "jenis": "keluar",
+   "nominal": 60500,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-29",
+   "catatan": "Sarapan bubur",
+   "dibuat": 12
+  },
+  {
+   "id": "contoh-14",
+   "jenis": "keluar",
+   "nominal": 30000,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-26",
+   "catatan": "Kopi",
+   "dibuat": 13
+  },
+  {
+   "id": "contoh-15",
+   "jenis": "keluar",
+   "nominal": 20000,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-10",
+   "catatan": "Sarapan bubur",
+   "dibuat": 14
+  },
+  {
+   "id": "contoh-16",
+   "jenis": "keluar",
+   "nominal": 27500,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-30",
+   "catatan": "Belanja sayur",
+   "dibuat": 15
+  },
+  {
+   "id": "contoh-17",
+   "jenis": "keluar",
+   "nominal": 50500,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-28",
+   "catatan": "Nasi padang",
+   "dibuat": 16
+  },
+  {
+   "id": "contoh-18",
+   "jenis": "keluar",
+   "nominal": 26500,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-18",
+   "catatan": "Belanja sayur",
+   "dibuat": 17
+  },
+  {
+   "id": "contoh-19",
+   "jenis": "keluar",
+   "nominal": 34500,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-06",
+   "catatan": "",
+   "dibuat": 18
+  },
+  {
+   "id": "contoh-20",
+   "jenis": "keluar",
+   "nominal": 15000,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-12",
+   "catatan": "Sarapan bubur",
+   "dibuat": 19
+  },
+  {
+   "id": "contoh-21",
+   "jenis": "keluar",
+   "nominal": 47000,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-29",
+   "catatan": "Belanja sayur",
+   "dibuat": 20
+  },
+  {
+   "id": "contoh-22",
+   "jenis": "keluar",
+   "nominal": 21000,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-13",
+   "catatan": "Kopi",
+   "dibuat": 21
+  },
+  {
+   "id": "contoh-23",
+   "jenis": "keluar",
+   "nominal": 31500,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-14",
+   "catatan": "Kopi",
+   "dibuat": 22
+  },
+  {
+   "id": "contoh-24",
+   "jenis": "keluar",
+   "nominal": 40000,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-20",
+   "catatan": "Kopi",
+   "dibuat": 23
+  },
+  {
+   "id": "contoh-25",
+   "jenis": "keluar",
+   "nominal": 60000,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-15",
+   "catatan": "",
+   "dibuat": 24
+  },
+  {
+   "id": "contoh-26",
+   "jenis": "keluar",
+   "nominal": 45500,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-20",
+   "catatan": "Belanja sayur",
+   "dibuat": 25
+  },
+  {
+   "id": "contoh-27",
+   "jenis": "keluar",
+   "nominal": 39000,
+   "kategoriId": "makan",
+   "tanggal": "2026-05-22",
+   "catatan": "",
+   "dibuat": 26
+  },
+  {
+   "id": "contoh-28",
+   "jenis": "keluar",
+   "nominal": 30000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-05-22",
+   "catatan": "Ojek",
+   "dibuat": 27
+  },
+  {
+   "id": "contoh-29",
+   "jenis": "keluar",
+   "nominal": 39500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-05-11",
+   "catatan": "Ojek",
+   "dibuat": 28
+  },
+  {
+   "id": "contoh-30",
+   "jenis": "keluar",
+   "nominal": 29500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-05-25",
+   "catatan": "",
+   "dibuat": 29
+  },
+  {
+   "id": "contoh-31",
+   "jenis": "keluar",
+   "nominal": 15500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-05-26",
+   "catatan": "Bensin",
+   "dibuat": 30
+  },
+  {
+   "id": "contoh-32",
+   "jenis": "keluar",
+   "nominal": 30500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-05-05",
+   "catatan": "Bensin",
+   "dibuat": 31
+  },
+  {
+   "id": "contoh-33",
+   "jenis": "keluar",
+   "nominal": 60000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-05-07",
+   "catatan": "Parkir",
+   "dibuat": 32
+  },
+  {
+   "id": "contoh-34",
+   "jenis": "keluar",
+   "nominal": 17000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-05-15",
+   "catatan": "Parkir",
+   "dibuat": 33
+  },
+  {
+   "id": "contoh-35",
+   "jenis": "keluar",
+   "nominal": 17000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-05-29",
+   "catatan": "",
+   "dibuat": 34
+  },
+  {
+   "id": "contoh-36",
+   "jenis": "keluar",
+   "nominal": 54500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-05-28",
+   "catatan": "",
+   "dibuat": 35
+  },
+  {
+   "id": "contoh-37",
+   "jenis": "keluar",
+   "nominal": 155500,
+   "kategoriId": "belanja",
+   "tanggal": "2026-05-09",
+   "catatan": "Sabun dan sampo",
+   "dibuat": 36
+  },
+  {
+   "id": "contoh-38",
+   "jenis": "keluar",
+   "nominal": 81000,
+   "kategoriId": "belanja",
+   "tanggal": "2026-05-03",
+   "catatan": "Sabun dan sampo",
+   "dibuat": 37
+  },
+  {
+   "id": "contoh-39",
+   "jenis": "keluar",
+   "nominal": 134500,
+   "kategoriId": "belanja",
+   "tanggal": "2026-05-08",
+   "catatan": "Alat tulis",
+   "dibuat": 38
+  },
+  {
+   "id": "contoh-40",
+   "jenis": "keluar",
+   "nominal": 116000,
+   "kategoriId": "belanja",
+   "tanggal": "2026-05-22",
+   "catatan": "Sabun dan sampo",
+   "dibuat": 39
+  },
+  {
+   "id": "contoh-41",
+   "jenis": "keluar",
+   "nominal": 88000,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-05-08",
+   "catatan": "Bioskop",
+   "dibuat": 40
+  },
+  {
+   "id": "contoh-42",
+   "jenis": "keluar",
+   "nominal": 88500,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-05-04",
+   "catatan": "Bioskop",
+   "dibuat": 41
+  },
+  {
+   "id": "contoh-43",
+   "jenis": "keluar",
+   "nominal": 35000,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-05-29",
+   "catatan": "Langganan musik",
+   "dibuat": 42
+  },
+  {
+   "id": "contoh-44",
+   "jenis": "keluar",
+   "nominal": 140500,
+   "kategoriId": "kesehatan",
+   "tanggal": "2026-05-01",
+   "catatan": "Vitamin",
+   "dibuat": 43
+  },
+  {
+   "id": "contoh-45",
+   "jenis": "masuk",
+   "nominal": 5000000,
+   "kategoriId": "gaji",
+   "tanggal": "2026-06-01",
+   "catatan": "Gaji bulanan",
+   "dibuat": 44
+  },
+  {
+   "id": "contoh-46",
+   "jenis": "keluar",
+   "nominal": 850000,
+   "kategoriId": "tagihan",
+   "tanggal": "2026-06-02",
+   "catatan": "Sewa kamar",
+   "dibuat": 45
+  },
+  {
+   "id": "contoh-47",
+   "jenis": "keluar",
+   "nominal": 195000,
+   "kategoriId": "tagihan",
+   "tanggal": "2026-06-05",
+   "catatan": "Listrik dan internet",
+   "dibuat": 46
+  },
+  {
+   "id": "contoh-48",
+   "jenis": "masuk",
+   "nominal": 750000,
+   "kategoriId": "bonus",
+   "tanggal": "2026-06-15",
+   "catatan": "Bonus proyek",
+   "dibuat": 47
+  },
+  {
+   "id": "contoh-49",
+   "jenis": "keluar",
+   "nominal": 63500,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-17",
+   "catatan": "Ayam geprek",
+   "dibuat": 48
+  },
+  {
+   "id": "contoh-50",
+   "jenis": "keluar",
+   "nominal": 26000,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-07",
+   "catatan": "Kopi",
+   "dibuat": 49
+  },
+  {
+   "id": "contoh-51",
+   "jenis": "keluar",
+   "nominal": 42000,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-02",
+   "catatan": "Ayam geprek",
+   "dibuat": 50
+  },
+  {
+   "id": "contoh-52",
+   "jenis": "keluar",
+   "nominal": 49000,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-22",
+   "catatan": "Sarapan bubur",
+   "dibuat": 51
+  },
+  {
+   "id": "contoh-53",
+   "jenis": "keluar",
+   "nominal": 13500,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-04",
+   "catatan": "",
+   "dibuat": 52
+  },
+  {
+   "id": "contoh-54",
+   "jenis": "keluar",
+   "nominal": 19000,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-21",
+   "catatan": "",
+   "dibuat": 53
+  },
+  {
+   "id": "contoh-55",
+   "jenis": "keluar",
+   "nominal": 14000,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-27",
+   "catatan": "",
+   "dibuat": 54
+  },
+  {
+   "id": "contoh-56",
+   "jenis": "keluar",
+   "nominal": 64500,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-29",
+   "catatan": "Ayam geprek",
+   "dibuat": 55
+  },
+  {
+   "id": "contoh-57",
+   "jenis": "keluar",
+   "nominal": 34000,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-08",
+   "catatan": "Ayam geprek",
+   "dibuat": 56
+  },
+  {
+   "id": "contoh-58",
+   "jenis": "keluar",
+   "nominal": 59000,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-12",
+   "catatan": "Kopi",
+   "dibuat": 57
+  },
+  {
+   "id": "contoh-59",
+   "jenis": "keluar",
+   "nominal": 33500,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-27",
+   "catatan": "Belanja sayur",
+   "dibuat": 58
+  },
+  {
+   "id": "contoh-60",
+   "jenis": "keluar",
+   "nominal": 30500,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-19",
+   "catatan": "Ayam geprek",
+   "dibuat": 59
+  },
+  {
+   "id": "contoh-61",
+   "jenis": "keluar",
+   "nominal": 30000,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-22",
+   "catatan": "Sarapan bubur",
+   "dibuat": 60
+  },
+  {
+   "id": "contoh-62",
+   "jenis": "keluar",
+   "nominal": 22500,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-10",
+   "catatan": "",
+   "dibuat": 61
+  },
+  {
+   "id": "contoh-63",
+   "jenis": "keluar",
+   "nominal": 64500,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-19",
+   "catatan": "",
+   "dibuat": 62
+  },
+  {
+   "id": "contoh-64",
+   "jenis": "keluar",
+   "nominal": 60500,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-06",
+   "catatan": "Belanja sayur",
+   "dibuat": 63
+  },
+  {
+   "id": "contoh-65",
+   "jenis": "keluar",
+   "nominal": 19000,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-15",
+   "catatan": "Belanja sayur",
+   "dibuat": 64
+  },
+  {
+   "id": "contoh-66",
+   "jenis": "keluar",
+   "nominal": 53000,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-29",
+   "catatan": "Sarapan bubur",
+   "dibuat": 65
+  },
+  {
+   "id": "contoh-67",
+   "jenis": "keluar",
+   "nominal": 22000,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-14",
+   "catatan": "Nasi padang",
+   "dibuat": 66
+  },
+  {
+   "id": "contoh-68",
+   "jenis": "keluar",
+   "nominal": 47000,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-16",
+   "catatan": "Belanja sayur",
+   "dibuat": 67
+  },
+  {
+   "id": "contoh-69",
+   "jenis": "keluar",
+   "nominal": 39000,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-23",
+   "catatan": "Sarapan bubur",
+   "dibuat": 68
+  },
+  {
+   "id": "contoh-70",
+   "jenis": "keluar",
+   "nominal": 52000,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-01",
+   "catatan": "Kopi",
+   "dibuat": 69
+  },
+  {
+   "id": "contoh-71",
+   "jenis": "keluar",
+   "nominal": 40500,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-07",
+   "catatan": "Ayam geprek",
+   "dibuat": 70
+  },
+  {
+   "id": "contoh-72",
+   "jenis": "keluar",
+   "nominal": 27500,
+   "kategoriId": "makan",
+   "tanggal": "2026-06-08",
+   "catatan": "Belanja sayur",
+   "dibuat": 71
+  },
+  {
+   "id": "contoh-73",
+   "jenis": "keluar",
+   "nominal": 31500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-06-03",
+   "catatan": "",
+   "dibuat": 72
+  },
+  {
+   "id": "contoh-74",
+   "jenis": "keluar",
+   "nominal": 51000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-06-28",
+   "catatan": "",
+   "dibuat": 73
+  },
+  {
+   "id": "contoh-75",
+   "jenis": "keluar",
+   "nominal": 44000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-06-29",
+   "catatan": "Bensin",
+   "dibuat": 74
+  },
+  {
+   "id": "contoh-76",
+   "jenis": "keluar",
+   "nominal": 48000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-06-19",
+   "catatan": "Parkir",
+   "dibuat": 75
+  },
+  {
+   "id": "contoh-77",
+   "jenis": "keluar",
+   "nominal": 55000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-06-02",
+   "catatan": "Bensin",
+   "dibuat": 76
+  },
+  {
+   "id": "contoh-78",
+   "jenis": "keluar",
+   "nominal": 14000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-06-04",
+   "catatan": "Bensin",
+   "dibuat": 77
+  },
+  {
+   "id": "contoh-79",
+   "jenis": "keluar",
+   "nominal": 10500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-06-19",
+   "catatan": "",
+   "dibuat": 78
+  },
+  {
+   "id": "contoh-80",
+   "jenis": "keluar",
+   "nominal": 19500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-06-05",
+   "catatan": "Bensin",
+   "dibuat": 79
+  },
+  {
+   "id": "contoh-81",
+   "jenis": "keluar",
+   "nominal": 43500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-06-08",
+   "catatan": "Ojek",
+   "dibuat": 80
+  },
+  {
+   "id": "contoh-82",
+   "jenis": "keluar",
+   "nominal": 189000,
+   "kategoriId": "belanja",
+   "tanggal": "2026-06-13",
+   "catatan": "Alat tulis",
+   "dibuat": 81
+  },
+  {
+   "id": "contoh-83",
+   "jenis": "keluar",
+   "nominal": 157500,
+   "kategoriId": "belanja",
+   "tanggal": "2026-06-12",
+   "catatan": "Kaus",
+   "dibuat": 82
+  },
+  {
+   "id": "contoh-84",
+   "jenis": "keluar",
+   "nominal": 54000,
+   "kategoriId": "belanja",
+   "tanggal": "2026-06-07",
+   "catatan": "Alat tulis",
+   "dibuat": 83
+  },
+  {
+   "id": "contoh-85",
+   "jenis": "keluar",
+   "nominal": 186500,
+   "kategoriId": "belanja",
+   "tanggal": "2026-06-05",
+   "catatan": "Alat tulis",
+   "dibuat": 84
+  },
+  {
+   "id": "contoh-86",
+   "jenis": "keluar",
+   "nominal": 65500,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-06-04",
+   "catatan": "Bioskop",
+   "dibuat": 85
+  },
+  {
+   "id": "contoh-87",
+   "jenis": "keluar",
+   "nominal": 71000,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-06-06",
+   "catatan": "Bioskop",
+   "dibuat": 86
+  },
+  {
+   "id": "contoh-88",
+   "jenis": "keluar",
+   "nominal": 51500,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-06-20",
+   "catatan": "Langganan musik",
+   "dibuat": 87
+  },
+  {
+   "id": "contoh-89",
+   "jenis": "keluar",
+   "nominal": 87500,
+   "kategoriId": "kesehatan",
+   "tanggal": "2026-06-30",
+   "catatan": "Vitamin",
+   "dibuat": 88
+  },
+  {
+   "id": "contoh-90",
+   "jenis": "masuk",
+   "nominal": 5000000,
+   "kategoriId": "gaji",
+   "tanggal": "2026-07-01",
+   "catatan": "Gaji bulanan",
+   "dibuat": 89
+  },
+  {
+   "id": "contoh-91",
+   "jenis": "keluar",
+   "nominal": 850000,
+   "kategoriId": "tagihan",
+   "tanggal": "2026-07-02",
+   "catatan": "Sewa kamar",
+   "dibuat": 90
+  },
+  {
+   "id": "contoh-92",
+   "jenis": "keluar",
+   "nominal": 213000,
+   "kategoriId": "tagihan",
+   "tanggal": "2026-07-05",
+   "catatan": "Listrik dan internet",
+   "dibuat": 91
+  },
+  {
+   "id": "contoh-93",
+   "jenis": "keluar",
+   "nominal": 28500,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-01",
+   "catatan": "Nasi padang",
+   "dibuat": 92
+  },
+  {
+   "id": "contoh-94",
+   "jenis": "keluar",
+   "nominal": 34000,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-03",
+   "catatan": "Kopi",
+   "dibuat": 93
+  },
+  {
+   "id": "contoh-95",
+   "jenis": "keluar",
+   "nominal": 61000,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-25",
+   "catatan": "Ayam geprek",
+   "dibuat": 94
+  },
+  {
+   "id": "contoh-96",
+   "jenis": "keluar",
+   "nominal": 35000,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-27",
+   "catatan": "",
+   "dibuat": 95
+  },
+  {
+   "id": "contoh-97",
+   "jenis": "keluar",
+   "nominal": 54500,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-21",
+   "catatan": "Belanja sayur",
+   "dibuat": 96
+  },
+  {
+   "id": "contoh-98",
+   "jenis": "keluar",
+   "nominal": 30500,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-13",
+   "catatan": "Sarapan bubur",
+   "dibuat": 97
+  },
+  {
+   "id": "contoh-99",
+   "jenis": "keluar",
+   "nominal": 38000,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-18",
+   "catatan": "Ayam geprek",
+   "dibuat": 98
+  },
+  {
+   "id": "contoh-100",
+   "jenis": "keluar",
+   "nominal": 47500,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-20",
+   "catatan": "Ayam geprek",
+   "dibuat": 99
+  },
+  {
+   "id": "contoh-101",
+   "jenis": "keluar",
+   "nominal": 59000,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-27",
+   "catatan": "",
+   "dibuat": 100
+  },
+  {
+   "id": "contoh-102",
+   "jenis": "keluar",
+   "nominal": 35000,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-16",
+   "catatan": "",
+   "dibuat": 101
+  },
+  {
+   "id": "contoh-103",
+   "jenis": "keluar",
+   "nominal": 63500,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-12",
+   "catatan": "Nasi padang",
+   "dibuat": 102
+  },
+  {
+   "id": "contoh-104",
+   "jenis": "keluar",
+   "nominal": 30000,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-28",
+   "catatan": "Ayam geprek",
+   "dibuat": 103
+  },
+  {
+   "id": "contoh-105",
+   "jenis": "keluar",
+   "nominal": 51000,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-30",
+   "catatan": "Ayam geprek",
+   "dibuat": 104
+  },
+  {
+   "id": "contoh-106",
+   "jenis": "keluar",
+   "nominal": 23000,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-08",
+   "catatan": "Ayam geprek",
+   "dibuat": 105
+  },
+  {
+   "id": "contoh-107",
+   "jenis": "keluar",
+   "nominal": 17500,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-29",
+   "catatan": "Ayam geprek",
+   "dibuat": 106
+  },
+  {
+   "id": "contoh-108",
+   "jenis": "keluar",
+   "nominal": 45500,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-23",
+   "catatan": "Belanja sayur",
+   "dibuat": 107
+  },
+  {
+   "id": "contoh-109",
+   "jenis": "keluar",
+   "nominal": 35500,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-28",
+   "catatan": "Belanja sayur",
+   "dibuat": 108
+  },
+  {
+   "id": "contoh-110",
+   "jenis": "keluar",
+   "nominal": 58500,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-09",
+   "catatan": "Ayam geprek",
+   "dibuat": 109
+  },
+  {
+   "id": "contoh-111",
+   "jenis": "keluar",
+   "nominal": 35000,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-13",
+   "catatan": "Kopi",
+   "dibuat": 110
+  },
+  {
+   "id": "contoh-112",
+   "jenis": "keluar",
+   "nominal": 43000,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-08",
+   "catatan": "",
+   "dibuat": 111
+  },
+  {
+   "id": "contoh-113",
+   "jenis": "keluar",
+   "nominal": 55500,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-11",
+   "catatan": "Ayam geprek",
+   "dibuat": 112
+  },
+  {
+   "id": "contoh-114",
+   "jenis": "keluar",
+   "nominal": 58500,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-04",
+   "catatan": "Kopi",
+   "dibuat": 113
+  },
+  {
+   "id": "contoh-115",
+   "jenis": "keluar",
+   "nominal": 61000,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-01",
+   "catatan": "Nasi padang",
+   "dibuat": 114
+  },
+  {
+   "id": "contoh-116",
+   "jenis": "keluar",
+   "nominal": 33000,
+   "kategoriId": "makan",
+   "tanggal": "2026-07-01",
+   "catatan": "Ayam geprek",
+   "dibuat": 115
+  },
+  {
+   "id": "contoh-117",
+   "jenis": "keluar",
+   "nominal": 55000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-07-06",
+   "catatan": "Bensin",
+   "dibuat": 116
+  },
+  {
+   "id": "contoh-118",
+   "jenis": "keluar",
+   "nominal": 57500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-07-22",
+   "catatan": "Bensin",
+   "dibuat": 117
+  },
+  {
+   "id": "contoh-119",
+   "jenis": "keluar",
+   "nominal": 16000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-07-20",
+   "catatan": "Bensin",
+   "dibuat": 118
+  },
+  {
+   "id": "contoh-120",
+   "jenis": "keluar",
+   "nominal": 50500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-07-19",
+   "catatan": "",
+   "dibuat": 119
+  },
+  {
+   "id": "contoh-121",
+   "jenis": "keluar",
+   "nominal": 16500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-07-11",
+   "catatan": "Parkir",
+   "dibuat": 120
+  },
+  {
+   "id": "contoh-122",
+   "jenis": "keluar",
+   "nominal": 58000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-07-17",
+   "catatan": "Parkir",
+   "dibuat": 121
+  },
+  {
+   "id": "contoh-123",
+   "jenis": "keluar",
+   "nominal": 49000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-07-22",
+   "catatan": "Parkir",
+   "dibuat": 122
+  },
+  {
+   "id": "contoh-124",
+   "jenis": "keluar",
+   "nominal": 40000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-07-04",
+   "catatan": "Bensin",
+   "dibuat": 123
+  },
+  {
+   "id": "contoh-125",
+   "jenis": "keluar",
+   "nominal": 40500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-07-07",
+   "catatan": "Parkir",
+   "dibuat": 124
+  },
+  {
+   "id": "contoh-126",
+   "jenis": "keluar",
+   "nominal": 81500,
+   "kategoriId": "belanja",
+   "tanggal": "2026-07-07",
+   "catatan": "Kaus",
+   "dibuat": 125
+  },
+  {
+   "id": "contoh-127",
+   "jenis": "keluar",
+   "nominal": 136500,
+   "kategoriId": "belanja",
+   "tanggal": "2026-07-26",
+   "catatan": "Sabun dan sampo",
+   "dibuat": 126
+  },
+  {
+   "id": "contoh-128",
+   "jenis": "keluar",
+   "nominal": 176500,
+   "kategoriId": "belanja",
+   "tanggal": "2026-07-02",
+   "catatan": "Alat tulis",
+   "dibuat": 127
+  },
+  {
+   "id": "contoh-129",
+   "jenis": "keluar",
+   "nominal": 104000,
+   "kategoriId": "belanja",
+   "tanggal": "2026-07-25",
+   "catatan": "Kaus",
+   "dibuat": 128
+  },
+  {
+   "id": "contoh-130",
+   "jenis": "keluar",
+   "nominal": 83500,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-07-04",
+   "catatan": "Langganan musik",
+   "dibuat": 129
+  },
+  {
+   "id": "contoh-131",
+   "jenis": "keluar",
+   "nominal": 65000,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-07-26",
+   "catatan": "Bioskop",
+   "dibuat": 130
+  },
+  {
+   "id": "contoh-132",
+   "jenis": "keluar",
+   "nominal": 87000,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-07-25",
+   "catatan": "Langganan musik",
+   "dibuat": 131
+  },
+  {
+   "id": "contoh-133",
+   "jenis": "keluar",
+   "nominal": 139000,
+   "kategoriId": "kesehatan",
+   "tanggal": "2026-07-27",
+   "catatan": "Vitamin",
+   "dibuat": 132
+  },
+  {
+   "id": "contoh-134",
+   "jenis": "masuk",
+   "nominal": 5000000,
+   "kategoriId": "gaji",
+   "tanggal": "2026-08-01",
+   "catatan": "Gaji bulanan",
+   "dibuat": 133
+  },
+  {
+   "id": "contoh-135",
+   "jenis": "keluar",
+   "nominal": 850000,
+   "kategoriId": "tagihan",
+   "tanggal": "2026-08-02",
+   "catatan": "Sewa kamar",
+   "dibuat": 134
+  },
+  {
+   "id": "contoh-136",
+   "jenis": "keluar",
+   "nominal": 237500,
+   "kategoriId": "tagihan",
+   "tanggal": "2026-08-05",
+   "catatan": "Listrik dan internet",
+   "dibuat": 135
+  },
+  {
+   "id": "contoh-137",
+   "jenis": "keluar",
+   "nominal": 20000,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-04",
+   "catatan": "",
+   "dibuat": 136
+  },
+  {
+   "id": "contoh-138",
+   "jenis": "keluar",
+   "nominal": 62500,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-02",
+   "catatan": "Nasi padang",
+   "dibuat": 137
+  },
+  {
+   "id": "contoh-139",
+   "jenis": "keluar",
+   "nominal": 26000,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-30",
+   "catatan": "",
+   "dibuat": 138
+  },
+  {
+   "id": "contoh-140",
+   "jenis": "keluar",
+   "nominal": 62500,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-09",
+   "catatan": "Kopi",
+   "dibuat": 139
+  },
+  {
+   "id": "contoh-141",
+   "jenis": "keluar",
+   "nominal": 13500,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-15",
+   "catatan": "Belanja sayur",
+   "dibuat": 140
+  },
+  {
+   "id": "contoh-142",
+   "jenis": "keluar",
+   "nominal": 19500,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-11",
+   "catatan": "Sarapan bubur",
+   "dibuat": 141
+  },
+  {
+   "id": "contoh-143",
+   "jenis": "keluar",
+   "nominal": 24000,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-02",
+   "catatan": "Nasi padang",
+   "dibuat": 142
+  },
+  {
+   "id": "contoh-144",
+   "jenis": "keluar",
+   "nominal": 17000,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-20",
+   "catatan": "Sarapan bubur",
+   "dibuat": 143
+  },
+  {
+   "id": "contoh-145",
+   "jenis": "keluar",
+   "nominal": 55000,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-23",
+   "catatan": "Belanja sayur",
+   "dibuat": 144
+  },
+  {
+   "id": "contoh-146",
+   "jenis": "keluar",
+   "nominal": 49000,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-13",
+   "catatan": "Belanja sayur",
+   "dibuat": 145
+  },
+  {
+   "id": "contoh-147",
+   "jenis": "keluar",
+   "nominal": 63000,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-24",
+   "catatan": "",
+   "dibuat": 146
+  },
+  {
+   "id": "contoh-148",
+   "jenis": "keluar",
+   "nominal": 49500,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-19",
+   "catatan": "Ayam geprek",
+   "dibuat": 147
+  },
+  {
+   "id": "contoh-149",
+   "jenis": "keluar",
+   "nominal": 21000,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-03",
+   "catatan": "Ayam geprek",
+   "dibuat": 148
+  },
+  {
+   "id": "contoh-150",
+   "jenis": "keluar",
+   "nominal": 46500,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-14",
+   "catatan": "Belanja sayur",
+   "dibuat": 149
+  },
+  {
+   "id": "contoh-151",
+   "jenis": "keluar",
+   "nominal": 32500,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-16",
+   "catatan": "Nasi padang",
+   "dibuat": 150
+  },
+  {
+   "id": "contoh-152",
+   "jenis": "keluar",
+   "nominal": 15500,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-03",
+   "catatan": "Sarapan bubur",
+   "dibuat": 151
+  },
+  {
+   "id": "contoh-153",
+   "jenis": "keluar",
+   "nominal": 30500,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-07",
+   "catatan": "Belanja sayur",
+   "dibuat": 152
+  },
+  {
+   "id": "contoh-154",
+   "jenis": "keluar",
+   "nominal": 18500,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-02",
+   "catatan": "Nasi padang",
+   "dibuat": 153
+  },
+  {
+   "id": "contoh-155",
+   "jenis": "keluar",
+   "nominal": 56500,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-27",
+   "catatan": "Nasi padang",
+   "dibuat": 154
+  },
+  {
+   "id": "contoh-156",
+   "jenis": "keluar",
+   "nominal": 52500,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-10",
+   "catatan": "Sarapan bubur",
+   "dibuat": 155
+  },
+  {
+   "id": "contoh-157",
+   "jenis": "keluar",
+   "nominal": 60000,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-25",
+   "catatan": "Nasi padang",
+   "dibuat": 156
+  },
+  {
+   "id": "contoh-158",
+   "jenis": "keluar",
+   "nominal": 64500,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-07",
+   "catatan": "Belanja sayur",
+   "dibuat": 157
+  },
+  {
+   "id": "contoh-159",
+   "jenis": "keluar",
+   "nominal": 34500,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-02",
+   "catatan": "Kopi",
+   "dibuat": 158
+  },
+  {
+   "id": "contoh-160",
+   "jenis": "keluar",
+   "nominal": 52000,
+   "kategoriId": "makan",
+   "tanggal": "2026-08-24",
+   "catatan": "Kopi",
+   "dibuat": 159
+  },
+  {
+   "id": "contoh-161",
+   "jenis": "keluar",
+   "nominal": 53000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-08-26",
+   "catatan": "Ojek",
+   "dibuat": 160
+  },
+  {
+   "id": "contoh-162",
+   "jenis": "keluar",
+   "nominal": 33000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-08-10",
+   "catatan": "Ojek",
+   "dibuat": 161
+  },
+  {
+   "id": "contoh-163",
+   "jenis": "keluar",
+   "nominal": 54000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-08-27",
+   "catatan": "Parkir",
+   "dibuat": 162
+  },
+  {
+   "id": "contoh-164",
+   "jenis": "keluar",
+   "nominal": 35000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-08-27",
+   "catatan": "",
+   "dibuat": 163
+  },
+  {
+   "id": "contoh-165",
+   "jenis": "keluar",
+   "nominal": 50500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-08-24",
+   "catatan": "",
+   "dibuat": 164
+  },
+  {
+   "id": "contoh-166",
+   "jenis": "keluar",
+   "nominal": 44500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-08-09",
+   "catatan": "Parkir",
+   "dibuat": 165
+  },
+  {
+   "id": "contoh-167",
+   "jenis": "keluar",
+   "nominal": 26000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-08-27",
+   "catatan": "Bensin",
+   "dibuat": 166
+  },
+  {
+   "id": "contoh-168",
+   "jenis": "keluar",
+   "nominal": 52500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-08-21",
+   "catatan": "",
+   "dibuat": 167
+  },
+  {
+   "id": "contoh-169",
+   "jenis": "keluar",
+   "nominal": 33500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-08-25",
+   "catatan": "",
+   "dibuat": 168
+  },
+  {
+   "id": "contoh-170",
+   "jenis": "keluar",
+   "nominal": 51000,
+   "kategoriId": "belanja",
+   "tanggal": "2026-08-08",
+   "catatan": "Sabun dan sampo",
+   "dibuat": 169
+  },
+  {
+   "id": "contoh-171",
+   "jenis": "keluar",
+   "nominal": 48500,
+   "kategoriId": "belanja",
+   "tanggal": "2026-08-18",
+   "catatan": "Alat tulis",
+   "dibuat": 170
+  },
+  {
+   "id": "contoh-172",
+   "jenis": "keluar",
+   "nominal": 136000,
+   "kategoriId": "belanja",
+   "tanggal": "2026-08-27",
+   "catatan": "Alat tulis",
+   "dibuat": 171
+  },
+  {
+   "id": "contoh-173",
+   "jenis": "keluar",
+   "nominal": 163000,
+   "kategoriId": "belanja",
+   "tanggal": "2026-08-07",
+   "catatan": "Kaus",
+   "dibuat": 172
+  },
+  {
+   "id": "contoh-174",
+   "jenis": "keluar",
+   "nominal": 62500,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-08-12",
+   "catatan": "Langganan musik",
+   "dibuat": 173
+  },
+  {
+   "id": "contoh-175",
+   "jenis": "keluar",
+   "nominal": 80000,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-08-17",
+   "catatan": "Bioskop",
+   "dibuat": 174
+  },
+  {
+   "id": "contoh-176",
+   "jenis": "keluar",
+   "nominal": 65000,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-08-08",
+   "catatan": "Langganan musik",
+   "dibuat": 175
+  },
+  {
+   "id": "contoh-177",
+   "jenis": "keluar",
+   "nominal": 122500,
+   "kategoriId": "kesehatan",
+   "tanggal": "2026-08-10",
+   "catatan": "Vitamin",
+   "dibuat": 176
+  },
+  {
+   "id": "contoh-178",
+   "jenis": "masuk",
+   "nominal": 5000000,
+   "kategoriId": "gaji",
+   "tanggal": "2026-09-01",
+   "catatan": "Gaji bulanan",
+   "dibuat": 177
+  },
+  {
+   "id": "contoh-179",
+   "jenis": "keluar",
+   "nominal": 850000,
+   "kategoriId": "tagihan",
+   "tanggal": "2026-09-02",
+   "catatan": "Sewa kamar",
+   "dibuat": 178
+  },
+  {
+   "id": "contoh-180",
+   "jenis": "keluar",
+   "nominal": 229000,
+   "kategoriId": "tagihan",
+   "tanggal": "2026-09-05",
+   "catatan": "Listrik dan internet",
+   "dibuat": 179
+  },
+  {
+   "id": "contoh-181",
+   "jenis": "masuk",
+   "nominal": 750000,
+   "kategoriId": "bonus",
+   "tanggal": "2026-09-15",
+   "catatan": "Bonus proyek",
+   "dibuat": 180
+  },
+  {
+   "id": "contoh-182",
+   "jenis": "keluar",
+   "nominal": 41000,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-29",
+   "catatan": "Belanja sayur",
+   "dibuat": 181
+  },
+  {
+   "id": "contoh-183",
+   "jenis": "keluar",
+   "nominal": 29000,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-19",
+   "catatan": "Belanja sayur",
+   "dibuat": 182
+  },
+  {
+   "id": "contoh-184",
+   "jenis": "keluar",
+   "nominal": 45500,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-18",
+   "catatan": "Nasi padang",
+   "dibuat": 183
+  },
+  {
+   "id": "contoh-185",
+   "jenis": "keluar",
+   "nominal": 23000,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-04",
+   "catatan": "Sarapan bubur",
+   "dibuat": 184
+  },
+  {
+   "id": "contoh-186",
+   "jenis": "keluar",
+   "nominal": 45500,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-27",
+   "catatan": "Belanja sayur",
+   "dibuat": 185
+  },
+  {
+   "id": "contoh-187",
+   "jenis": "keluar",
+   "nominal": 32500,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-11",
+   "catatan": "Sarapan bubur",
+   "dibuat": 186
+  },
+  {
+   "id": "contoh-188",
+   "jenis": "keluar",
+   "nominal": 18500,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-05",
+   "catatan": "Nasi padang",
+   "dibuat": 187
+  },
+  {
+   "id": "contoh-189",
+   "jenis": "keluar",
+   "nominal": 37000,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-12",
+   "catatan": "Nasi padang",
+   "dibuat": 188
+  },
+  {
+   "id": "contoh-190",
+   "jenis": "keluar",
+   "nominal": 45500,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-13",
+   "catatan": "Sarapan bubur",
+   "dibuat": 189
+  },
+  {
+   "id": "contoh-191",
+   "jenis": "keluar",
+   "nominal": 17500,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-26",
+   "catatan": "Kopi",
+   "dibuat": 190
+  },
+  {
+   "id": "contoh-192",
+   "jenis": "keluar",
+   "nominal": 28000,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-04",
+   "catatan": "Kopi",
+   "dibuat": 191
+  },
+  {
+   "id": "contoh-193",
+   "jenis": "keluar",
+   "nominal": 35000,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-06",
+   "catatan": "Belanja sayur",
+   "dibuat": 192
+  },
+  {
+   "id": "contoh-194",
+   "jenis": "keluar",
+   "nominal": 42500,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-23",
+   "catatan": "Ayam geprek",
+   "dibuat": 193
+  },
+  {
+   "id": "contoh-195",
+   "jenis": "keluar",
+   "nominal": 38000,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-27",
+   "catatan": "Ayam geprek",
+   "dibuat": 194
+  },
+  {
+   "id": "contoh-196",
+   "jenis": "keluar",
+   "nominal": 18500,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-19",
+   "catatan": "Ayam geprek",
+   "dibuat": 195
+  },
+  {
+   "id": "contoh-197",
+   "jenis": "keluar",
+   "nominal": 59000,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-18",
+   "catatan": "",
+   "dibuat": 196
+  },
+  {
+   "id": "contoh-198",
+   "jenis": "keluar",
+   "nominal": 27500,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-30",
+   "catatan": "Nasi padang",
+   "dibuat": 197
+  },
+  {
+   "id": "contoh-199",
+   "jenis": "keluar",
+   "nominal": 17500,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-10",
+   "catatan": "",
+   "dibuat": 198
+  },
+  {
+   "id": "contoh-200",
+   "jenis": "keluar",
+   "nominal": 59500,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-22",
+   "catatan": "Belanja sayur",
+   "dibuat": 199
+  },
+  {
+   "id": "contoh-201",
+   "jenis": "keluar",
+   "nominal": 24500,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-17",
+   "catatan": "Ayam geprek",
+   "dibuat": 200
+  },
+  {
+   "id": "contoh-202",
+   "jenis": "keluar",
+   "nominal": 22000,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-25",
+   "catatan": "Ayam geprek",
+   "dibuat": 201
+  },
+  {
+   "id": "contoh-203",
+   "jenis": "keluar",
+   "nominal": 43000,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-29",
+   "catatan": "Kopi",
+   "dibuat": 202
+  },
+  {
+   "id": "contoh-204",
+   "jenis": "keluar",
+   "nominal": 13500,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-23",
+   "catatan": "Belanja sayur",
+   "dibuat": 203
+  },
+  {
+   "id": "contoh-205",
+   "jenis": "keluar",
+   "nominal": 44500,
+   "kategoriId": "makan",
+   "tanggal": "2026-09-21",
+   "catatan": "Ayam geprek",
+   "dibuat": 204
+  },
+  {
+   "id": "contoh-206",
+   "jenis": "keluar",
+   "nominal": 12500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-09-22",
+   "catatan": "",
+   "dibuat": 205
+  },
+  {
+   "id": "contoh-207",
+   "jenis": "keluar",
+   "nominal": 52500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-09-21",
+   "catatan": "Parkir",
+   "dibuat": 206
+  },
+  {
+   "id": "contoh-208",
+   "jenis": "keluar",
+   "nominal": 21000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-09-19",
+   "catatan": "Parkir",
+   "dibuat": 207
+  },
+  {
+   "id": "contoh-209",
+   "jenis": "keluar",
+   "nominal": 32000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-09-01",
+   "catatan": "",
+   "dibuat": 208
+  },
+  {
+   "id": "contoh-210",
+   "jenis": "keluar",
+   "nominal": 42500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-09-30",
+   "catatan": "Ojek",
+   "dibuat": 209
+  },
+  {
+   "id": "contoh-211",
+   "jenis": "keluar",
+   "nominal": 47000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-09-29",
+   "catatan": "Parkir",
+   "dibuat": 210
+  },
+  {
+   "id": "contoh-212",
+   "jenis": "keluar",
+   "nominal": 41000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-09-06",
+   "catatan": "Bensin",
+   "dibuat": 211
+  },
+  {
+   "id": "contoh-213",
+   "jenis": "keluar",
+   "nominal": 32500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-09-13",
+   "catatan": "Bensin",
+   "dibuat": 212
+  },
+  {
+   "id": "contoh-214",
+   "jenis": "keluar",
+   "nominal": 38500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-09-24",
+   "catatan": "",
+   "dibuat": 213
+  },
+  {
+   "id": "contoh-215",
+   "jenis": "keluar",
+   "nominal": 57500,
+   "kategoriId": "belanja",
+   "tanggal": "2026-09-10",
+   "catatan": "Kaus",
+   "dibuat": 214
+  },
+  {
+   "id": "contoh-216",
+   "jenis": "keluar",
+   "nominal": 106000,
+   "kategoriId": "belanja",
+   "tanggal": "2026-09-10",
+   "catatan": "Sabun dan sampo",
+   "dibuat": 215
+  },
+  {
+   "id": "contoh-217",
+   "jenis": "keluar",
+   "nominal": 55500,
+   "kategoriId": "belanja",
+   "tanggal": "2026-09-12",
+   "catatan": "Kaus",
+   "dibuat": 216
+  },
+  {
+   "id": "contoh-218",
+   "jenis": "keluar",
+   "nominal": 137000,
+   "kategoriId": "belanja",
+   "tanggal": "2026-09-16",
+   "catatan": "Kaus",
+   "dibuat": 217
+  },
+  {
+   "id": "contoh-219",
+   "jenis": "keluar",
+   "nominal": 61000,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-09-19",
+   "catatan": "Langganan musik",
+   "dibuat": 218
+  },
+  {
+   "id": "contoh-220",
+   "jenis": "keluar",
+   "nominal": 91500,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-09-14",
+   "catatan": "Langganan musik",
+   "dibuat": 219
+  },
+  {
+   "id": "contoh-221",
+   "jenis": "keluar",
+   "nominal": 94000,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-09-20",
+   "catatan": "Bioskop",
+   "dibuat": 220
+  },
+  {
+   "id": "contoh-222",
+   "jenis": "keluar",
+   "nominal": 105500,
+   "kategoriId": "kesehatan",
+   "tanggal": "2026-09-02",
+   "catatan": "Vitamin",
+   "dibuat": 221
+  },
+  {
+   "id": "contoh-223",
+   "jenis": "masuk",
+   "nominal": 5000000,
+   "kategoriId": "gaji",
+   "tanggal": "2026-10-01",
+   "catatan": "Gaji bulanan",
+   "dibuat": 222
+  },
+  {
+   "id": "contoh-224",
+   "jenis": "keluar",
+   "nominal": 850000,
+   "kategoriId": "tagihan",
+   "tanggal": "2026-10-02",
+   "catatan": "Sewa kamar",
+   "dibuat": 223
+  },
+  {
+   "id": "contoh-225",
+   "jenis": "keluar",
+   "nominal": 182500,
+   "kategoriId": "tagihan",
+   "tanggal": "2026-10-05",
+   "catatan": "Listrik dan internet",
+   "dibuat": 224
+  },
+  {
+   "id": "contoh-226",
+   "jenis": "keluar",
+   "nominal": 56500,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-04",
+   "catatan": "Kopi",
+   "dibuat": 225
+  },
+  {
+   "id": "contoh-227",
+   "jenis": "keluar",
+   "nominal": 47500,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-07",
+   "catatan": "Kopi",
+   "dibuat": 226
+  },
+  {
+   "id": "contoh-228",
+   "jenis": "keluar",
+   "nominal": 19500,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-24",
+   "catatan": "Kopi",
+   "dibuat": 227
+  },
+  {
+   "id": "contoh-229",
+   "jenis": "keluar",
+   "nominal": 45000,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-24",
+   "catatan": "Nasi padang",
+   "dibuat": 228
+  },
+  {
+   "id": "contoh-230",
+   "jenis": "keluar",
+   "nominal": 55500,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-29",
+   "catatan": "Ayam geprek",
+   "dibuat": 229
+  },
+  {
+   "id": "contoh-231",
+   "jenis": "keluar",
+   "nominal": 62500,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-03",
+   "catatan": "Kopi",
+   "dibuat": 230
+  },
+  {
+   "id": "contoh-232",
+   "jenis": "keluar",
+   "nominal": 14000,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-31",
+   "catatan": "Sarapan bubur",
+   "dibuat": 231
+  },
+  {
+   "id": "contoh-233",
+   "jenis": "keluar",
+   "nominal": 26500,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-17",
+   "catatan": "",
+   "dibuat": 232
+  },
+  {
+   "id": "contoh-234",
+   "jenis": "keluar",
+   "nominal": 49500,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-25",
+   "catatan": "Nasi padang",
+   "dibuat": 233
+  },
+  {
+   "id": "contoh-235",
+   "jenis": "keluar",
+   "nominal": 18000,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-20",
+   "catatan": "Ayam geprek",
+   "dibuat": 234
+  },
+  {
+   "id": "contoh-236",
+   "jenis": "keluar",
+   "nominal": 16500,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-09",
+   "catatan": "Sarapan bubur",
+   "dibuat": 235
+  },
+  {
+   "id": "contoh-237",
+   "jenis": "keluar",
+   "nominal": 53000,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-21",
+   "catatan": "Belanja sayur",
+   "dibuat": 236
+  },
+  {
+   "id": "contoh-238",
+   "jenis": "keluar",
+   "nominal": 20500,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-29",
+   "catatan": "",
+   "dibuat": 237
+  },
+  {
+   "id": "contoh-239",
+   "jenis": "keluar",
+   "nominal": 45000,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-23",
+   "catatan": "Nasi padang",
+   "dibuat": 238
+  },
+  {
+   "id": "contoh-240",
+   "jenis": "keluar",
+   "nominal": 59000,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-05",
+   "catatan": "Sarapan bubur",
+   "dibuat": 239
+  },
+  {
+   "id": "contoh-241",
+   "jenis": "keluar",
+   "nominal": 49000,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-14",
+   "catatan": "Sarapan bubur",
+   "dibuat": 240
+  },
+  {
+   "id": "contoh-242",
+   "jenis": "keluar",
+   "nominal": 64000,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-14",
+   "catatan": "Belanja sayur",
+   "dibuat": 241
+  },
+  {
+   "id": "contoh-243",
+   "jenis": "keluar",
+   "nominal": 47000,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-04",
+   "catatan": "Kopi",
+   "dibuat": 242
+  },
+  {
+   "id": "contoh-244",
+   "jenis": "keluar",
+   "nominal": 22000,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-26",
+   "catatan": "Sarapan bubur",
+   "dibuat": 243
+  },
+  {
+   "id": "contoh-245",
+   "jenis": "keluar",
+   "nominal": 65000,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-17",
+   "catatan": "Nasi padang",
+   "dibuat": 244
+  },
+  {
+   "id": "contoh-246",
+   "jenis": "keluar",
+   "nominal": 37500,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-16",
+   "catatan": "Nasi padang",
+   "dibuat": 245
+  },
+  {
+   "id": "contoh-247",
+   "jenis": "keluar",
+   "nominal": 40500,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-26",
+   "catatan": "Sarapan bubur",
+   "dibuat": 246
+  },
+  {
+   "id": "contoh-248",
+   "jenis": "keluar",
+   "nominal": 23000,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-03",
+   "catatan": "Belanja sayur",
+   "dibuat": 247
+  },
+  {
+   "id": "contoh-249",
+   "jenis": "keluar",
+   "nominal": 35000,
+   "kategoriId": "makan",
+   "tanggal": "2026-10-05",
+   "catatan": "Ayam geprek",
+   "dibuat": 248
+  },
+  {
+   "id": "contoh-250",
+   "jenis": "keluar",
+   "nominal": 11000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-10-29",
+   "catatan": "Parkir",
+   "dibuat": 249
+  },
+  {
+   "id": "contoh-251",
+   "jenis": "keluar",
+   "nominal": 54500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-10-21",
+   "catatan": "Parkir",
+   "dibuat": 250
+  },
+  {
+   "id": "contoh-252",
+   "jenis": "keluar",
+   "nominal": 52000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-10-09",
+   "catatan": "Parkir",
+   "dibuat": 251
+  },
+  {
+   "id": "contoh-253",
+   "jenis": "keluar",
+   "nominal": 33500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-10-01",
+   "catatan": "Bensin",
+   "dibuat": 252
+  },
+  {
+   "id": "contoh-254",
+   "jenis": "keluar",
+   "nominal": 14500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-10-02",
+   "catatan": "Parkir",
+   "dibuat": 253
+  },
+  {
+   "id": "contoh-255",
+   "jenis": "keluar",
+   "nominal": 16000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-10-07",
+   "catatan": "Ojek",
+   "dibuat": 254
+  },
+  {
+   "id": "contoh-256",
+   "jenis": "keluar",
+   "nominal": 42500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-10-08",
+   "catatan": "Bensin",
+   "dibuat": 255
+  },
+  {
+   "id": "contoh-257",
+   "jenis": "keluar",
+   "nominal": 46000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-10-24",
+   "catatan": "Parkir",
+   "dibuat": 256
+  },
+  {
+   "id": "contoh-258",
+   "jenis": "keluar",
+   "nominal": 53000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-10-06",
+   "catatan": "Ojek",
+   "dibuat": 257
+  },
+  {
+   "id": "contoh-259",
+   "jenis": "keluar",
+   "nominal": 124500,
+   "kategoriId": "belanja",
+   "tanggal": "2026-10-13",
+   "catatan": "Kaus",
+   "dibuat": 258
+  },
+  {
+   "id": "contoh-260",
+   "jenis": "keluar",
+   "nominal": 104000,
+   "kategoriId": "belanja",
+   "tanggal": "2026-10-18",
+   "catatan": "Alat tulis",
+   "dibuat": 259
+  },
+  {
+   "id": "contoh-261",
+   "jenis": "keluar",
+   "nominal": 168500,
+   "kategoriId": "belanja",
+   "tanggal": "2026-10-13",
+   "catatan": "Kaus",
+   "dibuat": 260
+  },
+  {
+   "id": "contoh-262",
+   "jenis": "keluar",
+   "nominal": 186000,
+   "kategoriId": "belanja",
+   "tanggal": "2026-10-23",
+   "catatan": "Alat tulis",
+   "dibuat": 261
+  },
+  {
+   "id": "contoh-263",
+   "jenis": "keluar",
+   "nominal": 49500,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-10-30",
+   "catatan": "Langganan musik",
+   "dibuat": 262
+  },
+  {
+   "id": "contoh-264",
+   "jenis": "keluar",
+   "nominal": 78000,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-10-18",
+   "catatan": "Langganan musik",
+   "dibuat": 263
+  },
+  {
+   "id": "contoh-265",
+   "jenis": "keluar",
+   "nominal": 88500,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-10-06",
+   "catatan": "Bioskop",
+   "dibuat": 264
+  },
+  {
+   "id": "contoh-266",
+   "jenis": "keluar",
+   "nominal": 83000,
+   "kategoriId": "kesehatan",
+   "tanggal": "2026-10-24",
+   "catatan": "Vitamin",
+   "dibuat": 265
+  },
+  {
+   "id": "contoh-267",
+   "jenis": "masuk",
+   "nominal": 5000000,
+   "kategoriId": "gaji",
+   "tanggal": "2026-11-01",
+   "catatan": "Gaji bulanan",
+   "dibuat": 266
+  },
+  {
+   "id": "contoh-268",
+   "jenis": "keluar",
+   "nominal": 850000,
+   "kategoriId": "tagihan",
+   "tanggal": "2026-11-02",
+   "catatan": "Sewa kamar",
+   "dibuat": 267
+  },
+  {
+   "id": "contoh-269",
+   "jenis": "keluar",
+   "nominal": 235500,
+   "kategoriId": "tagihan",
+   "tanggal": "2026-11-05",
+   "catatan": "Listrik dan internet",
+   "dibuat": 268
+  },
+  {
+   "id": "contoh-270",
+   "jenis": "keluar",
+   "nominal": 44500,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-01",
+   "catatan": "Kopi",
+   "dibuat": 269
+  },
+  {
+   "id": "contoh-271",
+   "jenis": "keluar",
+   "nominal": 52500,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-17",
+   "catatan": "Nasi padang",
+   "dibuat": 270
+  },
+  {
+   "id": "contoh-272",
+   "jenis": "keluar",
+   "nominal": 41000,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-28",
+   "catatan": "Nasi padang",
+   "dibuat": 271
+  },
+  {
+   "id": "contoh-273",
+   "jenis": "keluar",
+   "nominal": 62500,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-21",
+   "catatan": "Belanja sayur",
+   "dibuat": 272
+  },
+  {
+   "id": "contoh-274",
+   "jenis": "keluar",
+   "nominal": 57500,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-28",
+   "catatan": "",
+   "dibuat": 273
+  },
+  {
+   "id": "contoh-275",
+   "jenis": "keluar",
+   "nominal": 15000,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-23",
+   "catatan": "Sarapan bubur",
+   "dibuat": 274
+  },
+  {
+   "id": "contoh-276",
+   "jenis": "keluar",
+   "nominal": 49000,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-03",
+   "catatan": "Sarapan bubur",
+   "dibuat": 275
+  },
+  {
+   "id": "contoh-277",
+   "jenis": "keluar",
+   "nominal": 16000,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-10",
+   "catatan": "Sarapan bubur",
+   "dibuat": 276
+  },
+  {
+   "id": "contoh-278",
+   "jenis": "keluar",
+   "nominal": 28500,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-12",
+   "catatan": "Nasi padang",
+   "dibuat": 277
+  },
+  {
+   "id": "contoh-279",
+   "jenis": "keluar",
+   "nominal": 33000,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-13",
+   "catatan": "Ayam geprek",
+   "dibuat": 278
+  },
+  {
+   "id": "contoh-280",
+   "jenis": "keluar",
+   "nominal": 55500,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-02",
+   "catatan": "Sarapan bubur",
+   "dibuat": 279
+  },
+  {
+   "id": "contoh-281",
+   "jenis": "keluar",
+   "nominal": 42500,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-20",
+   "catatan": "Nasi padang",
+   "dibuat": 280
+  },
+  {
+   "id": "contoh-282",
+   "jenis": "keluar",
+   "nominal": 18000,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-13",
+   "catatan": "Nasi padang",
+   "dibuat": 281
+  },
+  {
+   "id": "contoh-283",
+   "jenis": "keluar",
+   "nominal": 26500,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-20",
+   "catatan": "Kopi",
+   "dibuat": 282
+  },
+  {
+   "id": "contoh-284",
+   "jenis": "keluar",
+   "nominal": 63500,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-27",
+   "catatan": "Belanja sayur",
+   "dibuat": 283
+  },
+  {
+   "id": "contoh-285",
+   "jenis": "keluar",
+   "nominal": 20500,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-13",
+   "catatan": "Ayam geprek",
+   "dibuat": 284
+  },
+  {
+   "id": "contoh-286",
+   "jenis": "keluar",
+   "nominal": 27000,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-14",
+   "catatan": "Kopi",
+   "dibuat": 285
+  },
+  {
+   "id": "contoh-287",
+   "jenis": "keluar",
+   "nominal": 32500,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-06",
+   "catatan": "Nasi padang",
+   "dibuat": 286
+  },
+  {
+   "id": "contoh-288",
+   "jenis": "keluar",
+   "nominal": 23500,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-19",
+   "catatan": "Belanja sayur",
+   "dibuat": 287
+  },
+  {
+   "id": "contoh-289",
+   "jenis": "keluar",
+   "nominal": 13500,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-29",
+   "catatan": "Nasi padang",
+   "dibuat": 288
+  },
+  {
+   "id": "contoh-290",
+   "jenis": "keluar",
+   "nominal": 17500,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-22",
+   "catatan": "Ayam geprek",
+   "dibuat": 289
+  },
+  {
+   "id": "contoh-291",
+   "jenis": "keluar",
+   "nominal": 48000,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-18",
+   "catatan": "",
+   "dibuat": 290
+  },
+  {
+   "id": "contoh-292",
+   "jenis": "keluar",
+   "nominal": 15000,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-08",
+   "catatan": "Nasi padang",
+   "dibuat": 291
+  },
+  {
+   "id": "contoh-293",
+   "jenis": "keluar",
+   "nominal": 31500,
+   "kategoriId": "makan",
+   "tanggal": "2026-11-10",
+   "catatan": "Kopi",
+   "dibuat": 292
+  },
+  {
+   "id": "contoh-294",
+   "jenis": "keluar",
+   "nominal": 11500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-11-05",
+   "catatan": "Parkir",
+   "dibuat": 293
+  },
+  {
+   "id": "contoh-295",
+   "jenis": "keluar",
+   "nominal": 58500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-11-05",
+   "catatan": "Parkir",
+   "dibuat": 294
+  },
+  {
+   "id": "contoh-296",
+   "jenis": "keluar",
+   "nominal": 41500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-11-04",
+   "catatan": "",
+   "dibuat": 295
+  },
+  {
+   "id": "contoh-297",
+   "jenis": "keluar",
+   "nominal": 43500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-11-22",
+   "catatan": "",
+   "dibuat": 296
+  },
+  {
+   "id": "contoh-298",
+   "jenis": "keluar",
+   "nominal": 44500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-11-05",
+   "catatan": "Ojek",
+   "dibuat": 297
+  },
+  {
+   "id": "contoh-299",
+   "jenis": "keluar",
+   "nominal": 32500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-11-09",
+   "catatan": "Bensin",
+   "dibuat": 298
+  },
+  {
+   "id": "contoh-300",
+   "jenis": "keluar",
+   "nominal": 30500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-11-24",
+   "catatan": "Parkir",
+   "dibuat": 299
+  },
+  {
+   "id": "contoh-301",
+   "jenis": "keluar",
+   "nominal": 44000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-11-25",
+   "catatan": "",
+   "dibuat": 300
+  },
+  {
+   "id": "contoh-302",
+   "jenis": "keluar",
+   "nominal": 37000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-11-01",
+   "catatan": "Ojek",
+   "dibuat": 301
+  },
+  {
+   "id": "contoh-303",
+   "jenis": "keluar",
+   "nominal": 184000,
+   "kategoriId": "belanja",
+   "tanggal": "2026-11-20",
+   "catatan": "Alat tulis",
+   "dibuat": 302
+  },
+  {
+   "id": "contoh-304",
+   "jenis": "keluar",
+   "nominal": 165500,
+   "kategoriId": "belanja",
+   "tanggal": "2026-11-13",
+   "catatan": "Alat tulis",
+   "dibuat": 303
+  },
+  {
+   "id": "contoh-305",
+   "jenis": "keluar",
+   "nominal": 97500,
+   "kategoriId": "belanja",
+   "tanggal": "2026-11-17",
+   "catatan": "Sabun dan sampo",
+   "dibuat": 304
+  },
+  {
+   "id": "contoh-306",
+   "jenis": "keluar",
+   "nominal": 126000,
+   "kategoriId": "belanja",
+   "tanggal": "2026-11-01",
+   "catatan": "Kaus",
+   "dibuat": 305
+  },
+  {
+   "id": "contoh-307",
+   "jenis": "keluar",
+   "nominal": 64500,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-11-12",
+   "catatan": "Bioskop",
+   "dibuat": 306
+  },
+  {
+   "id": "contoh-308",
+   "jenis": "keluar",
+   "nominal": 65000,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-11-06",
+   "catatan": "Langganan musik",
+   "dibuat": 307
+  },
+  {
+   "id": "contoh-309",
+   "jenis": "keluar",
+   "nominal": 41000,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-11-01",
+   "catatan": "Langganan musik",
+   "dibuat": 308
+  },
+  {
+   "id": "contoh-310",
+   "jenis": "keluar",
+   "nominal": 97500,
+   "kategoriId": "kesehatan",
+   "tanggal": "2026-11-25",
+   "catatan": "Vitamin",
+   "dibuat": 309
+  },
+  {
+   "id": "contoh-311",
+   "jenis": "masuk",
+   "nominal": 5000000,
+   "kategoriId": "gaji",
+   "tanggal": "2026-12-01",
+   "catatan": "Gaji bulanan",
+   "dibuat": 310
+  },
+  {
+   "id": "contoh-312",
+   "jenis": "keluar",
+   "nominal": 850000,
+   "kategoriId": "tagihan",
+   "tanggal": "2026-12-02",
+   "catatan": "Sewa kamar",
+   "dibuat": 311
+  },
+  {
+   "id": "contoh-313",
+   "jenis": "keluar",
+   "nominal": 233500,
+   "kategoriId": "tagihan",
+   "tanggal": "2026-12-05",
+   "catatan": "Listrik dan internet",
+   "dibuat": 312
+  },
+  {
+   "id": "contoh-314",
+   "jenis": "masuk",
+   "nominal": 750000,
+   "kategoriId": "bonus",
+   "tanggal": "2026-12-15",
+   "catatan": "Bonus proyek",
+   "dibuat": 313
+  },
+  {
+   "id": "contoh-315",
+   "jenis": "keluar",
+   "nominal": 60000,
+   "kategoriId": "makan",
+   "tanggal": "2026-12-12",
+   "catatan": "Sarapan bubur",
+   "dibuat": 314
+  },
+  {
+   "id": "contoh-316",
+   "jenis": "keluar",
+   "nominal": 13500,
+   "kategoriId": "makan",
+   "tanggal": "2026-12-03",
+   "catatan": "Nasi padang",
+   "dibuat": 315
+  },
+  {
+   "id": "contoh-317",
+   "jenis": "keluar",
+   "nominal": 13500,
+   "kategoriId": "makan",
+   "tanggal": "2026-12-18",
+   "catatan": "Ayam geprek",
+   "dibuat": 316
+  },
+  {
+   "id": "contoh-318",
+   "jenis": "keluar",
+   "nominal": 22500,
+   "kategoriId": "makan",
+   "tanggal": "2026-12-01",
+   "catatan": "Nasi padang",
+   "dibuat": 317
+  },
+  {
+   "id": "contoh-319",
+   "jenis": "keluar",
+   "nominal": 41500,
+   "kategoriId": "makan",
+   "tanggal": "2026-12-20",
+   "catatan": "Nasi padang",
+   "dibuat": 318
+  },
+  {
+   "id": "contoh-320",
+   "jenis": "keluar",
+   "nominal": 31000,
+   "kategoriId": "makan",
+   "tanggal": "2026-12-15",
+   "catatan": "Belanja sayur",
+   "dibuat": 319
+  },
+  {
+   "id": "contoh-321",
+   "jenis": "keluar",
+   "nominal": 39500,
+   "kategoriId": "makan",
+   "tanggal": "2026-12-19",
+   "catatan": "Belanja sayur",
+   "dibuat": 320
+  },
+  {
+   "id": "contoh-322",
+   "jenis": "keluar",
+   "nominal": 38500,
+   "kategoriId": "makan",
+   "tanggal": "2026-12-23",
+   "catatan": "Sarapan bubur",
+   "dibuat": 321
+  },
+  {
+   "id": "contoh-323",
+   "jenis": "keluar",
+   "nominal": 57500,
+   "kategoriId": "makan",
+   "tanggal": "2026-12-01",
+   "catatan": "Nasi padang",
+   "dibuat": 322
+  },
+  {
+   "id": "contoh-324",
+   "jenis": "keluar",
+   "nominal": 12500,
+   "kategoriId": "makan",
+   "tanggal": "2026-12-07",
+   "catatan": "Nasi padang",
+   "dibuat": 323
+  },
+  {
+   "id": "contoh-325",
+   "jenis": "keluar",
+   "nominal": 35500,
+   "kategoriId": "makan",
+   "tanggal": "2026-12-21",
+   "catatan": "Belanja sayur",
+   "dibuat": 324
+  },
+  {
+   "id": "contoh-326",
+   "jenis": "keluar",
+   "nominal": 30000,
+   "kategoriId": "makan",
+   "tanggal": "2026-12-07",
+   "catatan": "Belanja sayur",
+   "dibuat": 325
+  },
+  {
+   "id": "contoh-327",
+   "jenis": "keluar",
+   "nominal": 17000,
+   "kategoriId": "makan",
+   "tanggal": "2026-12-10",
+   "catatan": "Belanja sayur",
+   "dibuat": 326
+  },
+  {
+   "id": "contoh-328",
+   "jenis": "keluar",
+   "nominal": 16500,
+   "kategoriId": "makan",
+   "tanggal": "2026-12-18",
+   "catatan": "",
+   "dibuat": 327
+  },
+  {
+   "id": "contoh-329",
+   "jenis": "keluar",
+   "nominal": 44000,
+   "kategoriId": "makan",
+   "tanggal": "2026-12-02",
+   "catatan": "",
+   "dibuat": 328
+  },
+  {
+   "id": "contoh-330",
+   "jenis": "keluar",
+   "nominal": 45000,
+   "kategoriId": "makan",
+   "tanggal": "2026-12-08",
+   "catatan": "Belanja sayur",
+   "dibuat": 329
+  },
+  {
+   "id": "contoh-331",
+   "jenis": "keluar",
+   "nominal": 30500,
+   "kategoriId": "makan",
+   "tanggal": "2026-12-17",
+   "catatan": "Sarapan bubur",
+   "dibuat": 330
+  },
+  {
+   "id": "contoh-332",
+   "jenis": "keluar",
+   "nominal": 54000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-12-02",
+   "catatan": "Ojek",
+   "dibuat": 331
+  },
+  {
+   "id": "contoh-333",
+   "jenis": "keluar",
+   "nominal": 35000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-12-17",
+   "catatan": "Bensin",
+   "dibuat": 332
+  },
+  {
+   "id": "contoh-334",
+   "jenis": "keluar",
+   "nominal": 39000,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-12-08",
+   "catatan": "Ojek",
+   "dibuat": 333
+  },
+  {
+   "id": "contoh-335",
+   "jenis": "keluar",
+   "nominal": 15500,
+   "kategoriId": "transportasi",
+   "tanggal": "2026-12-06",
+   "catatan": "Bensin",
+   "dibuat": 334
+  },
+  {
+   "id": "contoh-336",
+   "jenis": "keluar",
+   "nominal": 110500,
+   "kategoriId": "belanja",
+   "tanggal": "2026-12-12",
+   "catatan": "Alat tulis",
+   "dibuat": 335
+  },
+  {
+   "id": "contoh-337",
+   "jenis": "keluar",
+   "nominal": 135000,
+   "kategoriId": "belanja",
+   "tanggal": "2026-12-04",
+   "catatan": "Kaus",
+   "dibuat": 336
+  },
+  {
+   "id": "contoh-338",
+   "jenis": "keluar",
+   "nominal": 62000,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-12-24",
+   "catatan": "Langganan musik",
+   "dibuat": 337
+  },
+  {
+   "id": "contoh-339",
+   "jenis": "keluar",
+   "nominal": 51000,
+   "kategoriId": "hiburan",
+   "tanggal": "2026-12-03",
+   "catatan": "Bioskop",
+   "dibuat": 338
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+# Berkas cadangan berisi catatan keuangan asli. Jangan pernah masuk ke GitHub.
+catatan-keuangan-*.json
+*.zip
+node_modules/
+.claude/settings.local.json
+
+# Catatan kerja pribadi, tidak dibutuhkan aplikasi.
+CLAUDE.md
+.claude/
+.impeccable/

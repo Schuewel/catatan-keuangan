@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <!-- Aplikasi hanya boleh memuat berkas miliknya sendiri dan tidak bisa mengirim data ke situs lain. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Catatan Keuangan</title>
+  <meta name="description" content="Pencatat pemasukan dan pengeluaran pribadi. Data disimpan di HP ini saja.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f4c75" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e3a58" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="ikon/ikon-192.png" type="image/png">
+  <link rel="stylesheet" href="css/gaya.css">
+</head>
+<body>
+  <div id="layar"></div>
+  <div id="kabar" role="status" aria-live="polite"></div>
+  <dialog id="dialog" aria-labelledby="dialog-judul"></dialog>
+  <noscript>Aplikasi ini membutuhkan JavaScript. Aktifkan JavaScript di pengaturan browser, lalu muat ulang.</noscript>
+  <script type="module" src="js/aplikasi.js"></script>
+</body>
+</html>

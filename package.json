@@ -1,0 +1,10 @@
+{
+  "name": "catatan-keuangan",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "mulai": "node uji/server.mjs",
+    "uji": "node --test uji/inti.test.mjs uji/versi.test.mjs",
+    "versi": "node uji/versi.mjs"
+  }
+}
