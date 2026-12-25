@@ -5,7 +5,7 @@ export const CATATAN_MAKS = 120;
 export const NAMA_KATEGORI_MAKS = 24;
 export const VERSI_CADANGAN = 1;
 
-// Warna kategori mengikuti warna lembaran Rupiah, ditambah tiga warna cadangan.
+// Kunci warna yang sah di data kategori. Tidak dipakai di tampilan lagi, lihat ikonKategori.
 export const WARNA = [
   ['merah', 'Merah'],
   ['biru', 'Biru'],
@@ -32,6 +32,17 @@ export const KATEGORI_AWAL = [
   ['bonus', 'masuk', 'Bonus', 'zaitun'],
   ['lainnya-masuk', 'masuk', 'Lainnya', 'abu'],
 ].map(([id, jenis, nama, warna], urutan) => ({ id, jenis, nama, warna, anggaran: null, urutan }));
+
+// Nama berkas ikon (tanpa .png) di folder ikon, sekaligus nama warnanya di gaya.css (.w-makan dan seterusnya).
+// Kolom `warna` di data tetap disimpan demi cadangan lama, tetapi tampilan mengikuti ikon.
+const IKON_KATEGORI = new Set(['makan', 'transportasi', 'belanja', 'tagihan', 'kesehatan', 'hiburan', 'gaji', 'bonus', 'tabungan', 'lainnya']);
+
+// Nama dilihat dulu, lalu id kategori bawaan supaya ikonnya tetap walau namanya diubah.
+export function ikonKategori({ id, nama }) {
+  const n = nama.trim().toLowerCase();
+  if (IKON_KATEGORI.has(n)) return n;
+  return IKON_KATEGORI.has(id) ? id : 'lainnya';
+}
 
 /* ---------- Uang ---------- */
 

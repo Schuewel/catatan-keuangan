@@ -10,9 +10,9 @@
   "background_color": "#eaf0f4",
   "theme_color": "#0f4c75",
   "icons": [
-    { "src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "ikon/ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "ikon/logo-aplikasi-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon/logo-aplikasi-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikon/logo-aplikasi-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [{ "name": "Tambah transaksi", "url": "./#/tambah" }]
 }

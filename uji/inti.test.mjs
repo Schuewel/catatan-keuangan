@@ -91,6 +91,15 @@ test('cadangan rusak ditolak seluruhnya', () => {
   tolak((c) => { c.versi = 2; });
 });
 
+test('ikon kategori', () => {
+  const cek = (id, nama, harusnya) => assert.equal(I.ikonKategori({ id, nama }), harusnya);
+  for (const k of I.KATEGORI_AWAL) cek(k.id, k.nama, k.nama.toLowerCase());
+  cek('makan', 'Jajan', 'makan');
+  cek('acak-1', 'Kucing', 'lainnya');
+  cek('acak-2', ' tabungan ', 'tabungan');
+  assert.ok(!I.KATEGORI_AWAL.some((k) => k.nama === 'Tabungan'));
+});
+
 test('pengingat cadangan', () => {
   const p = (x) => I.perluCadangan({ jumlahTransaksi: 5, cadanganTerakhir: null, perubahanPertama: '2026-12-01', ...x }, '2026-12-14');
   assert.equal(p({}), false);

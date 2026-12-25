@@ -27,6 +27,5 @@ export const ikon = {
   cari: garis('<circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4.5 4.5"/>'),
 };
 
-// Lembar kecil berwarna sebagai penanda kategori.
-export const lembar = (warna) => new Aman(
-  `<svg class="lembar w-${warna}" viewBox="0 0 30 19" aria-hidden="true" focusable="false"><rect width="30" height="19" rx="3"/><circle cx="19.5" cy="9.5" r="4.6"/><path d="M4 5.2h6M4 13.8h3.5"/></svg>`);
+// Gambar kategori. Namanya selalu tertulis di sebelahnya, jadi alt dikosongkan.
+export const gambarKategori = (nama) => new Aman(`<img class="ikon-kategori" src="ikon/${nama}.png" width="44" height="44" alt="">`);

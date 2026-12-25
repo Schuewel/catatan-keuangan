@@ -1,6 +1,6 @@
 // Menyimpan berkas aplikasi di HP supaya bisa dibuka tanpa internet.
 // VERSI diisi otomatis oleh `npm run versi`. Jalankan setiap selesai mengubah aplikasi.
-const VERSI = '9787dafbfa';
+const VERSI = '84549f3559';
 const AWALAN = 'catatan-keuangan-';
 const BERKAS = [
   './',
@@ -10,9 +10,19 @@ const BERKAS = [
   'js/html.js',
   'js/inti.js',
   'js/simpanan.js',
-  'ikon/ikon-192.png',
-  'ikon/ikon-512.png',
-  'ikon/ikon-maskable-512.png',
+  'ikon/belanja.png',
+  'ikon/bonus.png',
+  'ikon/gaji.png',
+  'ikon/hiburan.png',
+  'ikon/kesehatan.png',
+  'ikon/lainnya.png',
+  'ikon/logo-aplikasi-180.png',
+  'ikon/logo-aplikasi-192.png',
+  'ikon/logo-aplikasi-512.png',
+  'ikon/makan.png',
+  'ikon/tabungan.png',
+  'ikon/tagihan.png',
+  'ikon/transportasi.png',
 ];
 
 self.addEventListener('install', (e) => {

@@ -1,4 +1,4 @@
-/* Warna induk dari lembar Rp50.000; warna kategori dari lembar Rupiah lainnya. */
+/* Warna induk dari lembar Rp50.000; warna kategori dari ikonnya. */
 :root {
   --dasar: #eaf0f4;
   --muka: #ffffff;
@@ -48,13 +48,13 @@
   }
 }
 
-.w-merah { --k: #c8354a; } .w-biru { --k: #2a78ad; } .w-hijau { --k: #2b8755; }
-.w-ungu { --k: #7a55a8; } .w-cokelat { --k: #96551f; } .w-abu { --k: #6b7983; }
-.w-zaitun { --k: #857b14; } .w-toska { --k: #15858a; } .w-jambu { --k: #c4578d; } .w-oranye { --k: #c8680f; }
+/* Warna kategori, diambil dari latar ikonnya. Di mode gelap sebagian dibuat lebih terang supaya terbaca. */
+.w-makan { --k: #f75f23; } .w-transportasi { --k: #1b6ec8; } .w-belanja { --k: #7227a3; }
+.w-tagihan { --k: #df3d36; } .w-kesehatan { --k: #04897b; } .w-hiburan { --k: #e53873; }
+.w-gaji { --k: #2f853f; } .w-bonus { --k: #c58508; } .w-tabungan { --k: #0588b8; } .w-lainnya { --k: #75808b; }
 @media (prefers-color-scheme: dark) {
-  .w-merah { --k: #e0596c; } .w-biru { --k: #4b9bd0; } .w-hijau { --k: #45a873; }
-  .w-ungu { --k: #a081cc; } .w-cokelat { --k: #bd7a42; } .w-abu { --k: #8a99a4; }
-  .w-zaitun { --k: #aba02f; } .w-toska { --k: #2fa6ab; } .w-jambu { --k: #dc79a9; } .w-oranye { --k: #e58a35; }
+  .w-transportasi { --k: #3d8fe6; } .w-belanja { --k: #a35cd6; } .w-kesehatan { --k: #04ac9b; }
+  .w-gaji { --k: #449e50; } .w-bonus { --k: #f5bb2c; } .w-tabungan { --k: #05baea; } .w-lainnya { --k: #aab3bc; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -86,10 +86,9 @@ button, a, select, label { touch-action: manipulation; }
 .uang.masuk { color: var(--masuk); }
 .ikon { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-.lembar { width: 1.875rem; height: 1.1875rem; flex: none; }
-.lembar rect { fill: var(--k); }
-.lembar circle { fill: #fff; fill-opacity: .32; }
-.lembar path { stroke: #fff; stroke-opacity: .6; stroke-width: 1.6; stroke-linecap: round; fill: none; }
+.ikon-kategori { display: block; width: 44px; height: 44px; flex: none; }
+.legenda .ikon-kategori { width: 28px; height: 28px; }
+.pilihan .ikon-kategori { width: 32px; height: 32px; }
 
 /* Kerangka */
 #layar { max-width: 34rem; margin: 0 auto; min-height: 100dvh; }
@@ -202,19 +201,17 @@ input::placeholder { color: var(--redup); opacity: 1; }
 .isian .redup { margin-top: .375rem; }
 
 .saklar { display: grid; grid-template-columns: 1fr 1fr; padding: .25rem; border-radius: .75rem; background: var(--alur); }
-.saklar label, .pilihan, .warna { position: relative; cursor: pointer; }
-.saklar input, .pilihan input, .warna input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.saklar label, .pilihan { position: relative; cursor: pointer; }
+.saklar input, .pilihan input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .saklar span { display: grid; place-items: center; min-height: 2.75rem; border-radius: .5rem; font-weight: 600; color: var(--redup); }
 .saklar input:checked + span { background: var(--muka); color: var(--tinta); box-shadow: 0 1px 3px rgb(16 34 47 / .2); }
 .saklar input:focus-visible + span { outline: 2px solid var(--sorot); outline-offset: 1px; }
 .pilihan-grup { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr)); gap: .5rem; }
 .pilihan { display: flex; align-items: center; gap: .625rem; min-height: 3rem; padding: .5rem .75rem; border: 1px solid var(--garis); border-radius: .625rem; background: var(--muka); }
 .pilihan > span { min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
-.pilihan:has(:checked), .warna:has(:checked) { border-color: var(--sorot); box-shadow: inset 0 0 0 1px var(--sorot); background: var(--pilih); }
+.pilihan:has(:checked) { border-color: var(--sorot); box-shadow: inset 0 0 0 1px var(--sorot); background: var(--pilih); }
 .pilihan:has(:checked) > span { font-weight: 600; }
-.pilihan:has(:focus-visible), .warna:has(:focus-visible) { outline: 2px solid var(--sorot); outline-offset: 2px; }
-.warna-grup { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
-.warna { display: grid; place-items: center; min-height: 3rem; border: 1px solid var(--garis); border-radius: .625rem; background: var(--muka); }
+.pilihan:has(:focus-visible) { outline: 2px solid var(--sorot); outline-offset: 2px; }
 .halaman-form form > .bahaya { margin-top: 1.75rem; }
 .kaki { position: sticky; bottom: 0; margin: 1.5rem -1rem 0; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--dasar); border-top: 1px solid var(--garis); }
 

@@ -1,6 +1,6 @@
 import * as I from './inti.js';
 import * as D from './simpanan.js';
-import { html, ikon, lembar } from './html.js';
+import { gambarKategori, html, ikon } from './html.js';
 
 const { rupiah } = I;
 const layar = document.querySelector('#layar');
@@ -19,6 +19,7 @@ const gulir = new Map();
 
 const saldoAwal = () => S.pengaturan.saldoAwal ?? 0;
 const kategoriJenis = (jenis) => S.kategori.filter((k) => k.jenis === jenis);
+const ikonUntuk = (k) => gambarKategori(I.ikonKategori(k));
 const cariKategori = (id) => S.kategori.find((k) => k.id === id);
 // "Kemarin" menjadi "kemarin" di tengah kalimat; nama hari dan bulan tetap berhuruf besar.
 const tanggalKalimat = (t) => I.namaTanggal(t).replace(/^(Hari ini|Kemarin)$/, (x) => x.toLowerCase());
@@ -102,7 +103,7 @@ function barisTransaksi(t, { tanggal = false } = {}) {
   const k = cariKategori(t.kategoriId);
   const rincian = [t.catatan && k.nama, tanggal && I.namaTanggal(t.tanggal)].filter(Boolean).join(' · ');
   return html`<li><a class="baris" href="#/ubah/${encodeURIComponent(t.id)}">
-    ${lembar(k.warna)}
+    ${ikonUntuk(k)}
     <span class="baris-teks"><span class="baris-nama">${t.catatan || k.nama}</span>${rincian && html`<span class="redup">${rincian}</span>`}</span>
     <span class="uang ${t.jenis}">${t.jenis === 'masuk' ? '+' : '−'}${rupiah(t.nominal)}</span>
   </a></li>`;
@@ -132,13 +133,13 @@ function pitaBulan(bulan) {
         ? html`<p class="pita-angka"><strong>${rupiah(terpakai)}</strong> terpakai dari anggaran ${rupiah(r.batas)}</p>`
         : html`<p class="pita-angka"><strong>${rupiah(terpakai)}</strong> keluar bulan ini</p>`}
       <div class="pita-bungkus">
-        <div class="pita" aria-hidden="true">${potongan.map((b) => html`<span class="w-${b.kategori.warna}" style="width:${persenLebar(b.total, penuh)}"></span>`)}</div>
+        <div class="pita" aria-hidden="true">${potongan.map((b) => html`<span class="w-${I.ikonKategori(b.kategori)}" style="width:${persenLebar(b.total, penuh)}"></span>`)}</div>
         ${adaBatas && !lewat && html`<span class="pita-hari" style="left:${persenLebar(hari, jumlahHari)}" aria-hidden="true"></span>`}
       </div>
       ${adaBatas && (lewat
         ? html`<p class="pesan-lewat">Lewat ${rupiah(terpakai - r.batas)} dari anggaran bulan ini.</p>`
         : html`<p class="redup">${persen}% anggaran terpakai. Garis tegak menandai hari ke-${hari} dari ${jumlahHari}.</p>`)}
-      <ul class="legenda">${potongan.slice(0, 4).map((b) => html`<li>${lembar(b.kategori.warna)}<span>${b.kategori.nama}</span><span class="uang">${rupiah(b.total)}</span></li>`)}</ul>
+      <ul class="legenda">${potongan.slice(0, 4).map((b) => html`<li>${ikonUntuk(b.kategori)}<span>${b.kategori.nama}</span><span class="uang">${rupiah(b.total)}</span></li>`)}</ul>
       ${adaBatas && r.diLuar > 0 && html`<p class="redup">Di luar anggaran: ${rupiah(r.diLuar)}, dari kategori yang belum dibatasi.</p>`}
       <a class="tautan" href="#/anggaran">${adaBatas ? 'Lihat anggaran per kategori' : 'Atur batas anggaran'}</a>
     </section>`;
@@ -209,7 +210,7 @@ const gambarHasil = () => { const h = document.querySelector('#hasil'); if (h) h
 /* ---------- Tambah / ubah transaksi ---------- */
 
 const pilihanKategori = (jenis, dipilih) => kategoriJenis(jenis).map((k) => html`
-  <label class="pilihan"><input type="radio" name="kategori" value="${k.id}" ${k.id === dipilih && html`checked`}>${lembar(k.warna)}<span>${k.nama}</span></label>`);
+  <label class="pilihan"><input type="radio" name="kategori" value="${k.id}" ${k.id === dipilih && html`checked`}>${ikonUntuk(k)}<span>${k.nama}</span></label>`);
 
 function halamanForm(id) {
   const t = id ? S.transaksi.find((x) => x.id === id) : null;
@@ -294,15 +295,15 @@ function halamanAnggaran() {
         ? html`<section aria-labelledby="j-batas"><h2 id="j-batas">${I.namaBulan(bulan)}</h2>
             <p class="pita-angka">${sisaTotal >= 0 ? html`Sisa <strong>${rupiah(sisaTotal)}</strong> dari ${rupiah(r.batas)}` : html`Lewat <strong>${rupiah(-sisaTotal)}</strong> dari ${rupiah(r.batas)}`}</p>
             <ul class="daftar">${dibatasi.map((b) => html`<li><a class="baris baris-anggaran ${b.status}" href="#/anggaran-ubah/${encodeURIComponent(b.kategori.id)}">
-              ${lembar(b.kategori.warna)}
+              ${ikonUntuk(b.kategori)}
               <span class="baris-teks"><span class="baris-nama">${b.kategori.nama}</span></span>
               <span class="status">${b.status === 'lewat' ? `Lewat ${rupiah(-b.sisa)}` : `Sisa ${rupiah(b.sisa)}`}</span>
-              <span class="batang w-${b.kategori.warna}" aria-hidden="true"><span style="width:${persenLebar(b.total, b.kategori.anggaran)}"></span></span>
+              <span class="batang w-${I.ikonKategori(b.kategori)}" aria-hidden="true"><span style="width:${persenLebar(b.total, b.kategori.anggaran)}"></span></span>
               <span class="redup rincian">${rupiah(b.total)} dari ${rupiah(b.kategori.anggaran)} (${b.persen}%)</span>
             </a></li>`)}</ul></section>`
         : html`<div class="kosong"><p>Belum ada batas anggaran. Kamu yang menentukan angkanya: pilih kategori di bawah, lalu isi berapa paling banyak yang boleh keluar tiap bulan.</p></div>`}
       ${r.bebas.length > 0 && html`<section aria-labelledby="j-bebas"><h2 id="j-bebas">Belum dibatasi</h2>
-        <ul class="daftar">${r.bebas.map((b) => html`<li><a class="baris" href="#/anggaran-ubah/${encodeURIComponent(b.kategori.id)}">${lembar(b.kategori.warna)}
+        <ul class="daftar">${r.bebas.map((b) => html`<li><a class="baris" href="#/anggaran-ubah/${encodeURIComponent(b.kategori.id)}">${ikonUntuk(b.kategori)}
           <span class="baris-teks"><span class="baris-nama">${b.kategori.nama}</span>${b.total > 0 && html`<span class="redup">${rupiah(b.total)} bulan ini</span>`}</span><span class="ajakan">Atur batas</span></a></li>`)}</ul></section>`}
       <p class="redup catatan-kaki">Batas ini kamu tentukan sendiri. Ketuk kategori untuk mengubahnya. Hitungannya mulai lagi dari nol setiap tanggal 1.</p>`,
   };
@@ -331,7 +332,7 @@ function halamanGrafik() {
       <section aria-labelledby="j-kategori"><h2 id="j-kategori">Pengeluaran per kategori</h2>
         ${total > 0
           ? html`<p class="pita-angka"><strong>${rupiah(total)}</strong> keluar</p>
-            <ul class="batang-daftar">${data.map((d) => html`<li class="w-${d.kategori.warna}">
+            <ul class="batang-daftar">${data.map((d) => html`<li class="w-${I.ikonKategori(d.kategori)}">
               <span class="baris-nama">${d.kategori.nama}</span><span class="uang">${rupiah(d.total)} <span class="redup persen">${d.total / total < 0.01 ? '<1' : Math.round((d.total / total) * 100)}%</span></span>
               <span class="batang" aria-hidden="true"><span style="width:${persenLebar(d.total, data[0].total)}"></span></span></li>`)}</ul>`
           : html`<p class="kosong">Tidak ada pengeluaran di bulan ini.</p>`}
@@ -354,8 +355,6 @@ function halamanKategori(id, { fokusAnggaran = false } = {}) {
   const k = baru ? null : cariKategori(id);
   if (!baru && !k) return null;
   const jenis = baru ? id.slice(5) : k.jenis;
-  const dipakaiWarna = new Set(kategoriJenis(jenis).map((x) => x.warna));
-  const warna = k?.warna ?? (I.WARNA.find(([w]) => !dipakaiWarna.has(w)) ?? I.WARNA[0])[0];
   const judul = baru ? `Kategori ${jenis === 'keluar' ? 'pengeluaran' : 'pemasukan'} baru` : 'Ubah kategori';
   const lain = kategoriJenis(jenis).filter((x) => x.id !== id);
   return {
@@ -369,7 +368,6 @@ function halamanKategori(id, { fokusAnggaran = false } = {}) {
         ${jenis === 'keluar' && html`<div class="isian"><label for="anggaran">Batas per bulan</label>
           <div class="kotak-uang"><span aria-hidden="true">Rp</span><input id="anggaran" name="anggaran" data-uang inputmode="numeric" autocomplete="off" placeholder="Tanpa batas" value="${I.tulisNominal(k?.anggaran)}" aria-describedby="bantu-anggaran"></div>
           <p class="redup" id="bantu-anggaran">Tentukan sendiri berapa paling banyak yang boleh keluar tiap bulan. Kosongkan kalau tidak perlu dibatasi.</p></div>`}
-        <fieldset class="isian"><legend>Warna</legend><div class="warna-grup">${I.WARNA.map(([w, nama]) => html`<label class="warna"><input type="radio" name="warna" value="${w}" ${w === warna && html`checked`}>${lembar(w)}<span class="sembunyi">${nama}</span></label>`)}</div></fieldset>
         ${k && (lain.length > 0
           ? html`<button class="tombol bahaya" type="button" data-aksi="tanya-hapus-kategori" data-id="${k.id}">Hapus kategori</button>`
           : html`<p class="redup">Kategori ini tidak bisa dihapus karena tinggal satu-satunya.</p>`)}
@@ -393,7 +391,7 @@ async function kirimKategori(form) {
     id: lama?.id ?? idBaru(),
     jenis,
     nama,
-    warna: f.get('warna'),
+    warna: lama?.warna ?? 'abu',
     anggaran: jenis === 'keluar' ? I.bacaNominal(f.get('anggaran')) || null : null,
     urutan: lama?.urutan ?? Math.max(...S.kategori.map((k) => k.urutan)) + 1,
   });
@@ -405,7 +403,7 @@ async function kirimKategori(form) {
 /* ---------- Pengaturan ---------- */
 
 function halamanPengaturan() {
-  const daftar = (jenis, judul) => html`<h3>${judul}</h3><ul class="daftar">${kategoriJenis(jenis).map((k) => html`<li><a class="baris" href="#/kategori/${encodeURIComponent(k.id)}">${lembar(k.warna)}<span class="baris-teks"><span class="baris-nama">${k.nama}</span></span>${ikon.kanan}</a></li>`)}</ul>
+  const daftar = (jenis, judul) => html`<h3>${judul}</h3><ul class="daftar">${kategoriJenis(jenis).map((k) => html`<li><a class="baris" href="#/kategori/${encodeURIComponent(k.id)}">${ikonUntuk(k)}<span class="baris-teks"><span class="baris-nama">${k.nama}</span></span>${ikon.kanan}</a></li>`)}</ul>
     <a class="tautan" href="#/kategori/baru-${jenis}">Tambah kategori ${judul.toLowerCase()}</a>`;
   const c = S.pengaturan.cadanganTerakhir;
   return {
