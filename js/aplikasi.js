@@ -120,6 +120,7 @@ function pitaBulan(bulan) {
   const jumlahHari = I.jumlahHari(bulan);
   const adaBatas = r.batas > 0;
   const potongan = (adaBatas ? r.dibatasi : r.bebas).filter((b) => b.total > 0).sort((a, b) => b.total - a.total);
+  const terbesar = [...r.dibatasi, ...r.bebas].filter((b) => b.total > 0).sort((a, b) => b.total - a.total).slice(0, 4);
   const terpakai = adaBatas ? r.terpakai : r.diLuar;
   if (!adaBatas && !terpakai) return null;
   const penuh = Math.max(r.batas, terpakai);
@@ -139,7 +140,7 @@ function pitaBulan(bulan) {
       ${adaBatas && (lewat
         ? html`<p class="pesan-lewat">Lewat ${rupiah(terpakai - r.batas)} dari anggaran bulan ini.</p>`
         : html`<p class="redup">${persen}% anggaran terpakai. Garis tegak menandai hari ke-${hari} dari ${jumlahHari}.</p>`)}
-      <ul class="legenda">${potongan.slice(0, 4).map((b) => html`<li>${ikonUntuk(b.kategori)}<span>${b.kategori.nama}</span><span class="uang">${rupiah(b.total)}</span></li>`)}</ul>
+      <ul class="legenda">${terbesar.map((b) => html`<li>${ikonUntuk(b.kategori)}<span>${b.kategori.nama}${!b.status && html` <span class="redup">tanpa batas</span>`}</span><span class="uang">${rupiah(b.total)}</span></li>`)}</ul>
       ${adaBatas && r.diLuar > 0 && html`<p class="redup">Di luar anggaran: ${rupiah(r.diLuar)}, dari kategori yang belum dibatasi.</p>`}
       <a class="tautan" href="#/anggaran">${adaBatas ? 'Lihat anggaran per kategori' : 'Atur batas anggaran'}</a>
     </section>`;
@@ -231,8 +232,8 @@ function halamanForm(id) {
         <div class="isian"><label for="nominal">Nominal</label>
           <div class="kotak-uang besar"><span aria-hidden="true">Rp</span><input id="nominal" name="nominal" data-uang inputmode="numeric" autocomplete="off" placeholder="0" value="${I.tulisNominal(t?.nominal)}" aria-describedby="salah-nominal"></div>
           <p class="salah" id="salah-nominal" hidden></p></div>
-        <fieldset class="isian"><legend>Kategori</legend><div class="pilihan-grup" id="pilihan-kategori">${pilihanKategori(jenis, t?.kategoriId)}</div>
-          <p class="salah" id="salah-kategori" hidden></p></fieldset>
+        <fieldset class="isian"><legend>Kategori</legend><p class="salah" id="salah-kategori" tabindex="-1" hidden></p>
+          <div class="pilihan-grup" id="pilihan-kategori">${pilihanKategori(jenis, t?.kategoriId)}</div></fieldset>
         <div class="isian"><label for="tanggal">Tanggal</label><input id="tanggal" name="tanggal" type="date" max="${hari}" value="${t?.tanggal ?? hari}" aria-describedby="salah-tanggal"><p class="salah" id="salah-tanggal" hidden></p></div>
         <div class="isian"><label for="catatan">Catatan <span class="redup">(boleh kosong)</span></label><input id="catatan" name="catatan" maxlength="${I.CATATAN_MAKS}" autocomplete="off" enterkeyhint="done" value="${t?.catatan ?? ''}"></div>
         ${t && html`<button class="tombol bahaya" type="button" data-aksi="hapus-transaksi" data-id="${t.id}">Hapus transaksi</button>`}
@@ -258,10 +259,15 @@ async function kirimTransaksi(form) {
   const tanggal = f.get('tanggal');
   const salah = [
     tandaiSalah(form, 'nominal', nominal ? null : 'Isi nominal lebih dari 0.') && '#nominal',
-    tandaiSalah(form, 'kategori', f.get('kategori') ? null : 'Pilih satu kategori.') && '[name=kategori]',
+    tandaiSalah(form, 'kategori', f.get('kategori') ? null : 'Pilih satu kategori.') && '#salah-kategori',
     tandaiSalah(form, 'tanggal', !I.tanggalSah(tanggal) ? 'Isi tanggal transaksi.' : tanggal > I.hariIni() && tanggal !== lama?.tanggal ? 'Tanggal ini belum tiba. Pilih hari ini atau sebelumnya.' : null) && '#tanggal',
   ].filter(Boolean);
-  if (salah.length) return form.querySelector(salah[0]).focus();
+  if (salah.length) {
+    form.querySelector(salah[0]).focus();
+    // Pesan kategori harus terlihat, juga saat layar tergulir atau nominalnya ikut salah.
+    if (salah.includes('#salah-kategori')) form.querySelector('#salah-kategori').scrollIntoView({ block: 'nearest' });
+    return;
+  }
 
   const t = {
     id: lama?.id ?? idBaru(),

@@ -197,6 +197,8 @@ input::placeholder { color: var(--redup); opacity: 1; }
 .kotak-uang.besar input { min-height: 4rem; }
 [aria-invalid=true], .kotak-uang:has([aria-invalid=true]) { border-color: var(--bahaya); }
 .salah { margin-top: .375rem; color: var(--bahaya); font-size: .9375rem; font-weight: 500; }
+/* Jarak gulir memberi ruang untuk kepala halaman, judul Kategori, dan tombol simpan yang menempel. */
+#salah-kategori { margin: 0 0 .5rem; outline: none; scroll-margin: 6.5rem 0 5.5rem; }
 .sejajar { display: flex; gap: .625rem; }
 .isian .redup { margin-top: .375rem; }
 
