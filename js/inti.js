@@ -172,6 +172,17 @@ export function ringkasAnggaran(transaksi, kategori, bulan) {
   };
 }
 
+// Kategori yang melewati batasnya sendiri, dari yang lewatnya paling banyak.
+export const kategoriLewat = (dibatasi) => dibatasi.filter((b) => b.status === 'lewat').sort((a, b) => a.sisa - b.sisa);
+
+// Letak batas anggaran dan garis hari ini di pita, dalam persen lebar pita.
+// Kalau pengeluaran lewat, pita memanjang sampai total pengeluaran dan porsi anggaran mengecil.
+// Garis hari ini selalu dihitung dari porsi anggaran itu, bukan dari seluruh pita.
+export function posisiPita({ terpakai, batas, hari, jumlahHari }) {
+  const porsi = (batas / Math.max(batas, terpakai)) * 100;
+  return { batas: porsi, hari: (hari / jumlahHari) * porsi };
+}
+
 export function urutkan(transaksi) {
   return [...transaksi].sort((a, b) => b.tanggal.localeCompare(a.tanggal) || b.dibuat - a.dibuat);
 }

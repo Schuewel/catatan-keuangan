@@ -52,6 +52,22 @@ test('anggaran: batas status dan pengeluaran di luar anggaran', () => {
   assert.equal(r.dibatasi[0].sisa, -10000);
 });
 
+test('garis hari ini di pita dihitung dari porsi anggaran', () => {
+  const p = (terpakai) => I.posisiPita({ terpakai, batas: 1000, hari: 15, jumlahHari: 30 });
+  assert.deepEqual(p(400), { batas: 100, hari: 50 });
+  assert.deepEqual(p(1000), { batas: 100, hari: 50 });
+  assert.deepEqual(p(2000), { batas: 50, hari: 25 }); // pita = 2000, anggaran separuhnya, hari ini di tengah separuh itu
+});
+
+test('peringatan memuat kategori yang lewat walaupun total belum lewat', () => {
+  const batas = { makan: 100000, belanja: 50000, hiburan: 20000 };
+  const kat = I.KATEGORI_AWAL.map((k) => ({ ...k, anggaran: batas[k.id] ?? null }));
+  const r = I.ringkasAnggaran([t({ nominal: 10000 }), t({ kategoriId: 'belanja', nominal: 51000 }), t({ kategoriId: 'hiburan', nominal: 45000 })], kat, '2026-12');
+  assert.ok(r.terpakai < r.batas);
+  assert.deepEqual(I.kategoriLewat(r.dibatasi).map((b) => [b.kategori.nama, -b.sisa]), [['Hiburan', 25000], ['Belanja', 1000]]);
+  assert.deepEqual(I.kategoriLewat(I.ringkasAnggaran([t({ nominal: 100000 })], kat, '2026-12').dibatasi), []);
+});
+
 test('pencarian lewat catatan, kategori, dan nominal', () => {
   const d = [t({ catatan: 'Nasi goreng', nominal: 25000 }), t({ kategoriId: 'tagihan', nominal: 300000, tanggal: '2026-11-02' })];
   const cari = (f) => I.saring(d, I.KATEGORI_AWAL, f).length;
