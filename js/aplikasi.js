@@ -92,16 +92,17 @@ async function segarkan() {
 
 /* ---------- Potongan tampilan ---------- */
 
-const kepala = (judul, { balik = false } = {}) => html`
+const kepala = (judul, { balik = false, logo = false } = {}) => html`
   <header class="kepala">
     ${balik && html`<button class="tombol-ikon" type="button" data-aksi="kembali" aria-label="Kembali">${ikon.kembali}</button>`}
+    ${logo && html`<img class="logo" src="ikon/logo-aplikasi-192.png" width="40" height="40" alt="">`}
     <h1 tabindex="-1">${judul}</h1>
     ${!balik && html`<a class="tombol-ikon" href="#/pengaturan" aria-label="Pengaturan">${ikon.setelan}</a>`}
   </header>`;
 
 function barisTransaksi(t, { tanggal = false } = {}) {
   const k = cariKategori(t.kategoriId);
-  const rincian = [t.catatan && k.nama, tanggal && I.namaTanggal(t.tanggal)].filter(Boolean).join(' · ');
+  const rincian = [t.catatan && k.nama, tanggal && I.namaTanggal(t.tanggal).replace(/^.*, /, '')].filter(Boolean).join(' · ');
   return html`<li><a class="baris" href="#/ubah/${encodeURIComponent(t.id)}">
     ${ikonUntuk(k)}
     <span class="baris-teks"><span class="baris-nama">${t.catatan || k.nama}</span>${rincian && html`<span class="redup">${rincian}</span>`}</span>
@@ -113,9 +114,38 @@ const persenLebar = (n, total) => `${total > 0 ? Math.min(100, (n / total) * 100
 
 /* ---------- Beranda ---------- */
 
-// Pita bulan ini: lebar pita = seluruh anggaran, tiap potong = satu kategori, garis = hari ini.
-function pitaBulan(bulan) {
-  const r = I.ringkasAnggaran(S.transaksi, S.kategori, bulan);
+// Kotak kategori, pengeluaran terbesar dulu. Ketuk untuk mengatur batasnya.
+function kotakKategori(r, bulan) {
+  const isi = [...r.dibatasi, ...r.bebas].filter((b) => b.total > 0).sort((a, b) => b.total - a.total);
+  const kotak = (b, i) => {
+    const uang = rupiah(b.total);
+    return html`<li class="${i === 0 ? 'petak-besar' : ''}"><a class="petak w-${I.ikonKategori(b.kategori)} ${b.status}" href="#/anggaran-ubah/${encodeURIComponent(b.kategori.id)}">
+      ${ikonUntuk(b.kategori)}
+      <span class="petak-teks"><span class="petak-nama">${b.kategori.nama}</span><span class="uang" style="--huruf:${uang.length}">${uang}</span>
+      ${b.status
+        ? html`<span class="batang" aria-hidden="true"><span style="width:${persenLebar(b.total, b.kategori.anggaran)}"></span></span><span class="petak-sisa">${b.status === 'lewat' ? `Lewat ${rupiah(-b.sisa)}` : `Sisa ${rupiah(b.sisa)}`}</span>`
+        : html`<span class="petak-sisa">Belum diberi batas</span>`}</span></a></li>`;
+  };
+  return html`
+    <section aria-labelledby="j-kotak">
+      <h2 id="j-kotak">Uang keluar ke mana saja</h2>
+      ${isi.length
+        ? html`<p class="redup">${I.namaBulan(bulan)}, dari yang paling besar</p><ul class="petak-grup">${isi.map(kotak)}</ul>`
+        : html`<p class="redup">Belum ada pengeluaran di ${I.namaBulan(bulan)}.</p>`}
+    </section>`;
+}
+
+// Tetap muncul walaupun total anggaran belum lewat.
+function peringatanLewat(r) {
+  const lewat = I.kategoriLewat(r.dibatasi);
+  return lewat.length > 0 && html`
+    <div class="peringatan">${ikon.awas}<div><h2>Lewat batas anggaran</h2>
+      <ul>${lewat.map((b) => html`<li><strong>${b.kategori.nama}</strong> lewat <strong class="uang">${rupiah(-b.sisa)}</strong> dari batas <span class="uang">${rupiah(b.kategori.anggaran)}</span></li>`)}</ul></div></div>`;
+}
+
+// Pita bulan ini: tiap potong = satu kategori, garis tegak = hari ini.
+// Lebar pita = seluruh anggaran, atau total pengeluaran kalau sudah lewat.
+function pitaBulan(r, bulan) {
   const hari = Number(I.hariIni().slice(8));
   const jumlahHari = I.jumlahHari(bulan);
   const adaBatas = r.batas > 0;
@@ -126,21 +156,23 @@ function pitaBulan(bulan) {
   const penuh = Math.max(r.batas, terpakai);
   const lewat = adaBatas && terpakai > r.batas;
   const persen = adaBatas ? Math.floor((terpakai / r.batas) * 100) : 0;
+  const posisi = adaBatas && I.posisiPita({ terpakai, batas: r.batas, hari, jumlahHari });
 
   return html`
     <section aria-labelledby="j-pita">
-      <h2 id="j-pita">${I.namaBulan(bulan)}</h2>
+      <h2 id="j-pita">${adaBatas ? 'Anggaran' : 'Pengeluaran'} ${I.namaBulan(bulan)}</h2>
       ${adaBatas
         ? html`<p class="pita-angka"><strong>${rupiah(terpakai)}</strong> terpakai dari anggaran ${rupiah(r.batas)}</p>`
         : html`<p class="pita-angka"><strong>${rupiah(terpakai)}</strong> keluar bulan ini</p>`}
       <div class="pita-bungkus">
         <div class="pita" aria-hidden="true">${potongan.map((b) => html`<span class="w-${I.ikonKategori(b.kategori)}" style="width:${persenLebar(b.total, penuh)}"></span>`)}</div>
-        ${adaBatas && !lewat && html`<span class="pita-hari" style="left:${persenLebar(hari, jumlahHari)}" aria-hidden="true"></span>`}
+        ${posisi && html`<span class="pita-hari" style="left:${posisi.hari.toFixed(2)}%" aria-hidden="true"></span>`}
       </div>
-      ${adaBatas && (lewat
-        ? html`<p class="pesan-lewat">Lewat ${rupiah(terpakai - r.batas)} dari anggaran bulan ini.</p>`
-        : html`<p class="redup">${persen}% anggaran terpakai. Garis tegak menandai hari ke-${hari} dari ${jumlahHari}.</p>`)}
-      <ul class="legenda">${terbesar.map((b) => html`<li>${ikonUntuk(b.kategori)}<span>${b.kategori.nama}${!b.status && html` <span class="redup">tanpa batas</span>`}</span><span class="uang">${rupiah(b.total)}</span></li>`)}</ul>
+      ${lewat && html`<p class="pita-batas" style="width:${posisi.batas.toFixed(2)}%" aria-hidden="true"><span>Batas anggaran</span></p>
+        <p class="pesan-lewat">Lewat ${rupiah(terpakai - r.batas)} dari anggaran bulan ini.</p>`}
+      ${adaBatas && html`<p class="redup">${persen}% anggaran terpakai. Garis tegak menandai hari <span class="uang">ke-${hari}</span> dari ${jumlahHari}${lewat && ', dihitung sampai batas anggaran'}.</p>`}
+      ${terbesar.length > 0 && html`<h3>Pengeluaran terbesar</h3>
+        <ul class="legenda">${terbesar.map((b) => html`<li>${ikonUntuk(b.kategori)}<span>${b.kategori.nama}${!b.status && html` <span class="redup">tanpa batas</span>`}</span><span class="uang">${rupiah(b.total)}</span></li>`)}</ul>`}
       ${adaBatas && r.diLuar > 0 && html`<p class="redup">Di luar anggaran: ${rupiah(r.diLuar)}, dari kategori yang belum dibatasi.</p>`}
       <a class="tautan" href="#/anggaran">${adaBatas ? 'Lihat anggaran per kategori' : 'Atur batas anggaran'}</a>
     </section>`;
@@ -149,21 +181,26 @@ function pitaBulan(bulan) {
 function halamanBeranda() {
   const bulan = I.hariIni().slice(0, 7);
   const total = I.totalJenis(I.padaBulan(S.transaksi, bulan));
+  const anggaran = I.ringkasAnggaran(S.transaksi, S.kategori, bulan);
+  const saldo = rupiah(I.hitungSaldo(S.transaksi, saldoAwal()));
   const terakhir = I.urutkan(S.transaksi).slice(0, 5);
   const p = S.pengaturan;
   const ingatkan = I.perluCadangan({ jumlahTransaksi: S.transaksi.length, cadanganTerakhir: p.cadanganTerakhir, perubahanPertama: p.perubahanPertama });
   return {
     judul: 'Beranda',
-    kepala: html`<div class="kop">${kepala('Catatan Keuangan')}
-      <p class="saldo"><span>Saldo</span><strong class="${rupiah(I.hitungSaldo(S.transaksi, saldoAwal())).length > 15 ? 'panjang' : ''}">${rupiah(I.hitungSaldo(S.transaksi, saldoAwal()))}</strong></p>
-      <dl class="arus"><div><dt>Masuk bulan ini</dt><dd>${rupiah(total.masuk)}</dd></div><div><dt>Keluar bulan ini</dt><dd>${rupiah(total.keluar)}</dd></div></dl></div>`,
+    kelas: 'beranda',
+    kepala: html`<div class="kop">${kepala('Catatan Keuangan', { logo: true })}
+      <p class="saldo"><span>Saldo</span><strong class="${saldo.length > 15 ? 'panjang' : ''}">${saldo}</strong></p></div>`,
     badan: html`
+      <dl class="arus"><div><dt>Masuk bulan ini</dt><dd class="uang">${rupiah(total.masuk)}</dd></div><div><dt>Keluar bulan ini</dt><dd class="uang">${rupiah(total.keluar)}</dd></div></dl>
+      ${peringatanLewat(anggaran)}
       ${ingatkan && html`<div class="ingatkan"><p>${p.cadanganTerakhir ? `Cadangan terakhir ${tanggalKalimat(p.cadanganTerakhir)}.` : 'Catatanmu belum pernah dicadangkan.'} Kalau data browser terhapus, catatan yang belum dicadangkan ikut hilang.</p><button class="tombol" type="button" data-aksi="ekspor">Ekspor sekarang</button></div>`}
       ${S.transaksi.length === 0
         ? html`<section class="mulai"><h2>Mulai mencatat</h2>
             <ol><li><strong>Isi saldo awal.</strong> Jumlahkan uang tunai, rekening, dan e-wallet yang kamu punya sekarang. <a class="tautan" href="#/pengaturan">${saldoAwal() ? 'Ubah saldo awal' : 'Isi saldo awal'}</a></li>
             <li><strong>Catat transaksi pertama.</strong> Cukup nominal dan kategori, sisanya boleh kosong. <a class="tautan" href="#/tambah">Tambah transaksi</a></li></ol></section>`
-        : html`${pitaBulan(bulan)}
+        : html`${kotakKategori(anggaran, bulan)}
+          ${pitaBulan(anggaran, bulan)}
           <section aria-labelledby="j-akhir"><h2 id="j-akhir">Transaksi terakhir</h2>
           <ul class="daftar">${terakhir.map((t) => barisTransaksi(t, { tanggal: true }))}</ul>
           <a class="tautan" href="#/riwayat" data-tab="riwayat">Lihat semua riwayat</a></section>`}`,

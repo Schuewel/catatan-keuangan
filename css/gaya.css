@@ -110,14 +110,48 @@ main > section:first-child { padding-top: .25rem; }
 .tombol-ikon:disabled { opacity: .35; cursor: default; }
 
 /* Kop beranda */
-.kop { background: var(--induk); color: var(--di-induk); padding-bottom: 1.25rem; }
+.kop { background: var(--induk); color: var(--di-induk); padding-bottom: 4.25rem; }
+.kop .kepala { min-height: 4rem; }
+.logo { display: block; flex: none; width: 40px; height: 40px; margin-right: .5rem; border-radius: 10px; }
 .saldo { padding: .5rem 1rem 0; }
 .saldo span { display: block; color: var(--di-induk-redup); font-size: .9375rem; }
-.saldo strong { display: block; font-size: 2.25rem; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.saldo strong.panjang { font-size: 1.625rem; }
-.arus { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding: .875rem 1rem 0; }
-.arus dt { color: var(--di-induk-redup); font-size: .8125rem; }
-.arus dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.saldo strong { display: block; font-size: min(2.25rem, 12vw); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.saldo strong.panjang { font-size: min(1.625rem, 8vw); }
+/* Kartu ini naik menumpang di kop. Garis pemisahnya berupa bayangan, jadi hilang sendiri saat isinya turun baris. */
+.arus { display: flex; flex-wrap: wrap; margin-top: -4rem; border-radius: 1.25rem; background: var(--muka); box-shadow: 0 2px 10px rgb(16 34 47 / .1); overflow: hidden; }
+.arus div { flex: 1 1 auto; min-width: 8.5rem; padding: .875rem; box-shadow: -1px 0 0 var(--garis); }
+.arus dt { color: var(--redup); font-size: .875rem; }
+.arus dd { font-size: 1.125rem; font-weight: 650; }
+
+.beranda > section { padding: 1.75rem 0 0; }
+.beranda > section:first-child { padding-top: 1.75rem; }
+.beranda > section + section, .beranda > .ingatkan + section { border-top: 0; }
+.beranda .daftar { border-radius: 1.25rem; }
+.beranda > .ingatkan { margin: 1rem 0 0; }
+.peringatan { display: flex; gap: .75rem; margin-top: 1rem; padding: .875rem 1rem; border: 1px solid var(--bahaya); border-radius: 1.25rem; background: var(--bahaya-muka); color: var(--bahaya); }
+.peringatan ul { display: grid; gap: .25rem; margin-top: .25rem; }
+.peringatan li { overflow-wrap: anywhere; }
+
+/* Kotak kategori */
+.petak-grup { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .75rem; margin-top: .75rem; }
+.petak { display: flex; flex-direction: column; gap: .75rem; height: 100%; min-height: 12.4rem; padding: 1rem .875rem; border-radius: 1.25rem; background: var(--muka); background: color-mix(in srgb, var(--k) 11%, var(--muka)); color: inherit; text-decoration: none; }
+.petak:active { background: var(--pilih); }
+.petak .ikon-kategori { width: 60px; height: 60px; }
+.petak-teks { container-type: inline-size; }
+.petak-teks > span { display: block; }
+.petak-nama { font-size: 1.0625rem; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+/* Nominal yang sangat panjang mengecil supaya tetap muat di kotaknya. */
+.petak .uang { font-size: min(1.25rem, calc(100cqi / (var(--huruf) * .6))); font-weight: 700; line-height: 1.625rem; }
+.petak .batang { margin: .625rem 0 .375rem; background: color-mix(in srgb, var(--k) 24%, var(--muka)); }
+.petak-sisa { color: color-mix(in srgb, var(--redup) 80%, var(--tinta)); font-size: .875rem; }
+.petak.hampir .petak-sisa { color: var(--hampir); font-weight: 600; }
+.petak.lewat { box-shadow: inset 0 0 0 1.5px var(--bahaya); }
+.petak.lewat .petak-sisa { color: var(--bahaya); font-weight: 700; }
+.petak-besar { grid-column: 1 / -1; }
+.petak-besar .petak { min-height: 6.75rem; flex-flow: row wrap; align-items: center; gap: .625rem 1rem; }
+.petak-besar .ikon-kategori { width: 72px; height: 72px; }
+.petak-besar .petak-teks { flex: 1 1 9.5rem; min-width: 0; }
+.petak-besar .uang { font-size: min(1.5rem, calc(100cqi / (var(--huruf) * .6))); line-height: 2rem; }
 
 /* Pita bulan ini */
 .pita-angka { margin-top: .125rem; }
@@ -126,6 +160,9 @@ main > section:first-child { padding-top: .25rem; }
 .pita { display: flex; gap: 2px; height: 1.5rem; border-radius: .25rem; overflow: hidden; background: var(--alur); }
 .pita span { background: var(--k); min-width: 3px; }
 .pita-hari { position: absolute; top: -.3125rem; bottom: -.3125rem; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--tinta); box-shadow: 0 0 0 2px var(--dasar); }
+.pita-batas { margin: -.25rem 0 .5rem; border: 1px solid var(--redup); border-top: 0; height: .375rem; }
+.pita-batas span { display: block; padding-top: .4375rem; color: var(--redup); font-size: .8125rem; line-height: 1.2; text-align: right; white-space: nowrap; }
+.pita-batas + .pesan-lewat { margin-top: 1.625rem; }
 .pesan-lewat { color: var(--bahaya); font-weight: 600; }
 .legenda { margin: .75rem 0; display: grid; gap: .5rem; }
 .legenda li { display: flex; align-items: center; gap: .75rem; }
