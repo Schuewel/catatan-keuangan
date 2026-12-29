@@ -114,27 +114,6 @@ const persenLebar = (n, total) => `${total > 0 ? Math.min(100, (n / total) * 100
 
 /* ---------- Beranda ---------- */
 
-// Kotak kategori, pengeluaran terbesar dulu. Ketuk untuk mengatur batasnya.
-function kotakKategori(r, bulan) {
-  const isi = [...r.dibatasi, ...r.bebas].filter((b) => b.total > 0).sort((a, b) => b.total - a.total);
-  const kotak = (b, i) => {
-    const uang = rupiah(b.total);
-    return html`<li class="${i === 0 ? 'petak-besar' : ''}"><a class="petak w-${I.ikonKategori(b.kategori)} ${b.status}" href="#/anggaran-ubah/${encodeURIComponent(b.kategori.id)}">
-      ${ikonUntuk(b.kategori)}
-      <span class="petak-teks"><span class="petak-nama">${b.kategori.nama}</span><span class="uang" style="--huruf:${uang.length}">${uang}</span>
-      ${b.status
-        ? html`<span class="batang" aria-hidden="true"><span style="width:${persenLebar(b.total, b.kategori.anggaran)}"></span></span><span class="petak-sisa">${b.status === 'lewat' ? `Lewat ${rupiah(-b.sisa)}` : `Sisa ${rupiah(b.sisa)}`}</span>`
-        : html`<span class="petak-sisa">Belum diberi batas</span>`}</span></a></li>`;
-  };
-  return html`
-    <section aria-labelledby="j-kotak">
-      <h2 id="j-kotak">Uang keluar ke mana saja</h2>
-      ${isi.length
-        ? html`<p class="redup">${I.namaBulan(bulan)}, dari yang paling besar</p><ul class="petak-grup">${isi.map(kotak)}</ul>`
-        : html`<p class="redup">Belum ada pengeluaran di ${I.namaBulan(bulan)}.</p>`}
-    </section>`;
-}
-
 // Tetap muncul walaupun total anggaran belum lewat.
 function peringatanLewat(r) {
   const lewat = I.kategoriLewat(r.dibatasi);
@@ -199,8 +178,7 @@ function halamanBeranda() {
         ? html`<section class="mulai"><h2>Mulai mencatat</h2>
             <ol><li><strong>Isi saldo awal.</strong> Jumlahkan uang tunai, rekening, dan e-wallet yang kamu punya sekarang. <a class="tautan" href="#/pengaturan">${saldoAwal() ? 'Ubah saldo awal' : 'Isi saldo awal'}</a></li>
             <li><strong>Catat transaksi pertama.</strong> Cukup nominal dan kategori, sisanya boleh kosong. <a class="tautan" href="#/tambah">Tambah transaksi</a></li></ol></section>`
-        : html`${kotakKategori(anggaran, bulan)}
-          ${pitaBulan(anggaran, bulan)}
+        : html`${pitaBulan(anggaran, bulan)}
           <section aria-labelledby="j-akhir"><h2 id="j-akhir">Transaksi terakhir</h2>
           <ul class="daftar">${terakhir.map((t) => barisTransaksi(t, { tanggal: true }))}</ul>
           <a class="tautan" href="#/riwayat" data-tab="riwayat">Lihat semua riwayat</a></section>`}`,
