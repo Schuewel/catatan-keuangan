@@ -95,7 +95,7 @@ async function segarkan() {
 const kepala = (judul, { balik = false, logo = false } = {}) => html`
   <header class="kepala">
     ${balik && html`<button class="tombol-ikon" type="button" data-aksi="kembali" aria-label="Kembali">${ikon.kembali}</button>`}
-    ${logo && html`<img class="logo" src="ikon/logo-aplikasi-192.png" width="40" height="40" alt="">`}
+    ${logo && html`<img class="logo" src="ikon/logo-babi-192.png" width="40" height="40" alt="">`}
     <h1 tabindex="-1">${judul}</h1>
     ${!balik && html`<a class="tombol-ikon" href="#/pengaturan" aria-label="Pengaturan">${ikon.setelan}</a>`}
   </header>`;

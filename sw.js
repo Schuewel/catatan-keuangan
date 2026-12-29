@@ -1,6 +1,6 @@
 // Menyimpan berkas aplikasi di HP supaya bisa dibuka tanpa internet.
 // VERSI diisi otomatis oleh `npm run versi`. Jalankan setiap selesai mengubah aplikasi.
-const VERSI = 'e9e17195ab';
+const VERSI = '03da097f0b';
 const AWALAN = 'catatan-keuangan-';
 const BERKAS = [
   './',
@@ -19,6 +19,10 @@ const BERKAS = [
   'ikon/logo-aplikasi-180.png',
   'ikon/logo-aplikasi-192.png',
   'ikon/logo-aplikasi-512.png',
+  'ikon/logo-babi-180.png',
+  'ikon/logo-babi-192.png',
+  'ikon/logo-babi-512.png',
+  'ikon/logo-babi-bulat-512.png',
   'ikon/makan.png',
   'ikon/tabungan.png',
   'ikon/tagihan.png',
