@@ -112,7 +112,7 @@ main > section:first-child { padding-top: .25rem; }
 /* Kop beranda */
 .kop { background: var(--induk); color: var(--di-induk); padding-bottom: 4.25rem; }
 .kop .kepala { min-height: 4rem; }
-.logo { display: block; flex: none; width: 40px; height: 40px; margin-right: .5rem; }
+.logo { display: block; flex: none; width: 38px; height: 48px; margin-right: .5rem; object-fit: contain; }
 .saldo { padding: .5rem 1rem 0; }
 .saldo span { display: block; color: var(--di-induk-redup); font-size: .9375rem; }
 .saldo strong { display: block; font-size: min(2.25rem, 12vw); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
