@@ -92,10 +92,9 @@ async function segarkan() {
 
 /* ---------- Potongan tampilan ---------- */
 
-const kepala = (judul, { balik = false, logo = false } = {}) => html`
+const kepala = (judul, { balik = false } = {}) => html`
   <header class="kepala">
     ${balik && html`<button class="tombol-ikon" type="button" data-aksi="kembali" aria-label="Kembali">${ikon.kembali}</button>`}
-    ${logo && html`<img class="logo" src="ikon/maskot-babi.png" width="38" height="48" alt="">`}
     <h1 tabindex="-1">${judul}</h1>
     ${!balik && html`<a class="tombol-ikon" href="#/pengaturan" aria-label="Pengaturan">${ikon.setelan}</a>`}
   </header>`;
@@ -138,22 +137,19 @@ function pitaBulan(r, bulan) {
   const posisi = adaBatas && I.posisiPita({ terpakai, batas: r.batas, hari, jumlahHari });
 
   return html`
-    <section aria-labelledby="j-pita">
-      <h2 id="j-pita">${adaBatas ? 'Anggaran' : 'Pengeluaran'} ${I.namaBulan(bulan)}</h2>
-      ${adaBatas
-        ? html`<p class="pita-angka"><strong>${rupiah(terpakai)}</strong> terpakai dari anggaran ${rupiah(r.batas)}</p>`
-        : html`<p class="pita-angka"><strong>${rupiah(terpakai)}</strong> keluar bulan ini</p>`}
+    <section class="kartu" aria-labelledby="j-pita">
+      <div class="judul-baris"><h2 id="j-pita">${adaBatas ? 'Anggaran' : 'Pengeluaran'} ${I.namaBulan(bulan)}</h2><a class="tautan" href="#/anggaran">${adaBatas ? 'Rincian' : 'Atur batas'}</a></div>
+      <p class="pita-angka"><strong>${rupiah(terpakai)}</strong> ${adaBatas ? `dari ${rupiah(r.batas)}` : 'keluar bulan ini'}</p>
       <div class="pita-bungkus">
         <div class="pita" aria-hidden="true">${potongan.map((b) => html`<span class="w-${I.ikonKategori(b.kategori)}" style="width:${persenLebar(b.total, penuh)}"></span>`)}</div>
         ${posisi && html`<span class="pita-hari" style="left:${posisi.hari.toFixed(2)}%" aria-hidden="true"></span>`}
       </div>
       ${lewat && html`<p class="pita-batas" style="width:${posisi.batas.toFixed(2)}%" aria-hidden="true"><span>Batas anggaran</span></p>
         <p class="pesan-lewat">Lewat ${rupiah(terpakai - r.batas)} dari anggaran bulan ini.</p>`}
-      ${adaBatas && html`<p class="redup">${persen}% anggaran terpakai. Garis tegak menandai hari <span class="uang">ke-${hari}</span> dari ${jumlahHari}${lewat && ', dihitung sampai batas anggaran'}.</p>`}
+      ${adaBatas && html`<p class="redup kaki-pita"><span>${persen}% terpakai</span><span class="tanda-hari">Hari ke-${hari} dari ${jumlahHari}</span></p>`}
       ${terbesar.length > 0 && html`<h3>Pengeluaran terbesar</h3>
         <ul class="legenda">${terbesar.map((b) => html`<li>${ikonUntuk(b.kategori)}<span>${b.kategori.nama}${!b.status && html` <span class="redup">tanpa batas</span>`}</span><span class="uang">${rupiah(b.total)}</span></li>`)}</ul>`}
       ${adaBatas && r.diLuar > 0 && html`<p class="redup">Di luar anggaran: ${rupiah(r.diLuar)}, dari kategori yang belum dibatasi.</p>`}
-      <a class="tautan" href="#/anggaran">${adaBatas ? 'Lihat anggaran per kategori' : 'Atur batas anggaran'}</a>
     </section>`;
 }
 
@@ -168,10 +164,11 @@ function halamanBeranda() {
   return {
     judul: 'Beranda',
     kelas: 'beranda',
-    kepala: html`<div class="kop">${kepala('Catatan Keuangan', { logo: true })}
-      <p class="saldo"><span>Saldo</span><strong class="${saldo.length > 15 ? 'panjang' : ''}">${saldo}</strong></p></div>`,
+    kepala: kepala('Catatan Keuangan'),
     badan: html`
-      <dl class="arus"><div><dt>Masuk bulan ini</dt><dd class="uang">${rupiah(total.masuk)}</dd></div><div><dt>Keluar bulan ini</dt><dd class="uang">${rupiah(total.keluar)}</dd></div></dl>
+      <div class="kartu-saldo">
+        <p class="saldo"><span>Saldo</span><strong class="${saldo.length > 15 ? 'panjang' : ''}">${saldo}</strong></p><img src="ikon/maskot-babi.png" width="76" height="96" alt="">
+        <dl><div>${ikon.turun}<dt>Masuk bulan ini</dt><dd class="uang">${rupiah(total.masuk)}</dd></div><div>${ikon.naik}<dt>Keluar bulan ini</dt><dd class="uang">${rupiah(total.keluar)}</dd></div></dl></div>
       ${peringatanLewat(anggaran)}
       ${ingatkan && html`<div class="ingatkan"><p>${p.cadanganTerakhir ? `Cadangan terakhir ${tanggalKalimat(p.cadanganTerakhir)}.` : 'Catatanmu belum pernah dicadangkan.'} Kalau data browser terhapus, catatan yang belum dicadangkan ikut hilang.</p><button class="tombol" type="button" data-aksi="ekspor">Ekspor sekarang</button></div>`}
       ${S.transaksi.length === 0
@@ -179,9 +176,8 @@ function halamanBeranda() {
             <ol class="langkah"><li>${gambarKategori('tabungan')}<strong>Isi saldo awal</strong><p>Jumlahkan uang tunai, rekening, dan e-wallet yang kamu punya sekarang.</p><a class="tombol ${!saldoAwal() && 'utama'}" href="#/pengaturan">${saldoAwal() ? 'Ubah saldo awal' : 'Isi saldo awal'}</a></li>
             <li>${gambarKategori('tagihan')}<strong>Catat transaksi pertama</strong><p>Cukup nominal dan kategori, sisanya boleh kosong.</p><a class="tombol ${saldoAwal() > 0 && 'utama'}" href="#/tambah">Tambah transaksi</a></li></ol></section>`
         : html`${pitaBulan(anggaran, bulan)}
-          <section aria-labelledby="j-akhir"><h2 id="j-akhir">Transaksi terakhir</h2>
-          <ul class="daftar">${terakhir.map((t) => barisTransaksi(t, { tanggal: true }))}</ul>
-          <a class="tautan" href="#/riwayat" data-tab="riwayat">Lihat semua riwayat</a></section>`}`,
+          <section aria-labelledby="j-akhir"><div class="judul-baris"><h2 id="j-akhir">Transaksi terakhir</h2><a class="tautan" href="#/riwayat" data-tab="riwayat">Lihat semua</a></div>
+          <ul class="daftar">${terakhir.map((t) => barisTransaksi(t, { tanggal: true }))}</ul></section>`}`,
   };
 }
 
@@ -199,7 +195,9 @@ function isiRiwayat() {
   const perHari = new Map();
   for (const t of cocok.slice(0, batasBaris)) perHari.set(t.tanggal, [...(perHari.get(t.tanggal) ?? []), t]);
   return html`
-    <p class="hasil" role="status">${cocok.length} transaksi${total.masuk > 0 && html` · masuk ${rupiah(total.masuk)}`}${total.keluar > 0 && html` · keluar ${rupiah(total.keluar)}`}</p>
+    <div class="ringkas" role="status"><p>${cocok.length} transaksi</p>
+      ${total.masuk > 0 && html`<p class="kartu">${ikon.turun}<span>Masuk</span><strong class="uang">${rupiah(total.masuk)}</strong></p>`}
+      ${total.keluar > 0 && html`<p class="kartu">${ikon.naik}<span>Keluar</span><strong class="uang">${rupiah(total.keluar)}</strong></p>`}</div>
     ${[...perHari].map(([tgl, daftar]) => html`<section class="hari"><h2>${I.namaTanggal(tgl)}</h2><ul class="daftar">${daftar.map((t) => barisTransaksi(t))}</ul></section>`)}
     ${cocok.length > batasBaris && html`<button class="tombol lebar" type="button" data-aksi="lebih-banyak">Tampilkan ${Math.min(100, cocok.length - batasBaris)} lagi</button>`}`;
 }
@@ -249,8 +247,8 @@ function halamanForm(id) {
           <p class="salah" id="salah-nominal" hidden></p></div>
         <fieldset class="isian"><legend>Kategori</legend><p class="salah" id="salah-kategori" tabindex="-1" hidden></p>
           <div class="pilihan-grup" id="pilihan-kategori">${pilihanKategori(jenis, t?.kategoriId)}</div></fieldset>
-        <div class="isian"><label for="tanggal">Tanggal</label><input id="tanggal" name="tanggal" type="date" max="${hari}" value="${t?.tanggal ?? hari}" aria-describedby="salah-tanggal"><p class="salah" id="salah-tanggal" hidden></p></div>
-        <div class="isian"><label for="catatan">Catatan <span class="redup">(boleh kosong)</span></label><input id="catatan" name="catatan" maxlength="${I.CATATAN_MAKS}" autocomplete="off" enterkeyhint="done" value="${t?.catatan ?? ''}"></div>
+        <div class="kartu kartu-isian"><div class="isian"><label for="tanggal">Tanggal</label><input id="tanggal" name="tanggal" type="date" max="${hari}" value="${t?.tanggal ?? hari}" aria-describedby="salah-tanggal"><p class="salah" id="salah-tanggal" hidden></p></div>
+        <div class="isian"><label for="catatan">Catatan <span class="redup">(boleh kosong)</span></label><input id="catatan" name="catatan" maxlength="${I.CATATAN_MAKS}" autocomplete="off" enterkeyhint="done" value="${t?.catatan ?? ''}"></div></div>
         ${t && html`<button class="tombol bahaya" type="button" data-aksi="hapus-transaksi" data-id="${t.id}">Hapus transaksi</button>`}
         <div class="kaki"><button class="tombol utama lebar" type="submit">${t ? 'Simpan perubahan' : 'Simpan pengeluaran'}</button></div>
       </form>`,
@@ -313,8 +311,10 @@ function halamanAnggaran() {
     kepala: kepala('Anggaran'),
     badan: html`
       ${dibatasi.length > 0
-        ? html`<section aria-labelledby="j-batas"><h2 id="j-batas">${I.namaBulan(bulan)}</h2>
+        ? html`<section aria-labelledby="j-batas"><div class="kartu kartu-total"><h2 id="j-batas">${I.namaBulan(bulan)}</h2>
             <p class="pita-angka">${sisaTotal >= 0 ? html`Sisa <strong>${rupiah(sisaTotal)}</strong> dari ${rupiah(r.batas)}` : html`Lewat <strong>${rupiah(-sisaTotal)}</strong> dari ${rupiah(r.batas)}`}</p>
+              <span class="batang ${sisaTotal < 0 && 'penuh'}" aria-hidden="true"><span style="width:${persenLebar(r.terpakai, r.batas)}"></span></span>
+              <p class="redup">${rupiah(r.terpakai)} terpakai (${Math.floor((r.terpakai / r.batas) * 100)}%)</p></div>
             <ul class="daftar">${dibatasi.map((b) => html`<li><a class="baris baris-anggaran ${b.status}" href="#/anggaran-ubah/${encodeURIComponent(b.kategori.id)}">
               ${ikonUntuk(b.kategori)}
               <span class="baris-teks"><span class="baris-nama">${b.kategori.nama}</span></span>
@@ -350,22 +350,22 @@ function halamanGrafik() {
       <div class="pilih-bulan"><button class="tombol-ikon" type="button" data-aksi="geser-bulan" data-geser="-1" aria-label="Bulan sebelumnya">${ikon.kiri}</button>
         <p aria-live="polite">${I.namaBulan(bulan)}</p>
         <button class="tombol-ikon" type="button" data-aksi="geser-bulan" data-geser="1" aria-label="Bulan berikutnya" ${bulan >= kini && html`disabled`}>${ikon.kanan}</button></div>
-      <section aria-labelledby="j-kategori"><h2 id="j-kategori">Pengeluaran per kategori</h2>
-        ${total > 0
-          ? html`<p class="pita-angka"><strong>${rupiah(total)}</strong> keluar</p>
-            <ul class="batang-daftar">${data.map((d) => html`<li class="w-${I.ikonKategori(d.kategori)}">
-              <span class="baris-nama">${d.kategori.nama}</span><span class="uang">${rupiah(d.total)} <span class="redup persen">${d.total / total < 0.01 ? '<1' : Math.round((d.total / total) * 100)}%</span></span>
-              <span class="batang" aria-hidden="true"><span style="width:${persenLebar(d.total, data[0].total)}"></span></span></li>`)}</ul>`
-          : html`<p class="kosong">Tidak ada pengeluaran di bulan ini.</p>`}
-      </section>
-      <section aria-labelledby="j-bulanan"><h2 id="j-bulanan">Pengeluaran per bulan</h2>
+      <div class="susun"><section aria-labelledby="j-bulanan"><h2 id="j-bulanan">Pengeluaran per bulan</h2>
         ${tertinggi > 0
           ? html`<ul class="kolom">${deret.map((d) => html`<li><button type="button" data-aksi="pilih-bulan" data-bulan="${d.b}" ${d.b === bulan && html`aria-current="true"`} aria-label="${I.namaBulan(d.b)}, keluar ${rupiah(d.total)}">
               <span class="kolom-ruang"><span class="kolom-angka">${d.total > 0 ? I.rupiahSingkat(d.total) : '0'}</span><span class="kolom-batang" style="height:${persenLebar(d.total * 0.86, tertinggi)}"></span></span>
               <span class="kolom-nama">${I.BULAN[Number(d.b.slice(5)) - 1].slice(0, 3)}</span></button></li>`)}</ul>
             <p class="redup">Ketuk satu bulan untuk melihat rinciannya.</p>`
           : html`<p class="kosong">Grafik muncul setelah ada pengeluaran yang dicatat.</p>`}
-      </section>`,
+      </section>
+      <section aria-labelledby="j-kategori"><h2 id="j-kategori">Pengeluaran per kategori</h2>
+        ${total > 0
+          ? html`<p class="pita-angka"><strong>${rupiah(total)}</strong> keluar</p>
+            <ul class="batang-daftar">${data.map((d) => html`<li class="w-${I.ikonKategori(d.kategori)}">${ikonUntuk(d.kategori)}
+              <span class="baris-nama">${d.kategori.nama}</span><span class="uang">${rupiah(d.total)} <span class="redup persen">${d.total / total < 0.01 ? '<1' : Math.round((d.total / total) * 100)}%</span></span>
+              <span class="batang" aria-hidden="true"><span style="width:${persenLebar(d.total, data[0].total)}"></span></span></li>`)}</ul>`
+          : html`<p class="kosong">Tidak ada pengeluaran di bulan ini.</p>`}
+      </section></div>`,
   };
 }
 

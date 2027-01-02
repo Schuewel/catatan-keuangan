@@ -20,6 +20,8 @@ export const ikon = {
   kembali: garis('<path d="M19.5 12h-15M10.5 6l-6 6 6 6"/>'),
   kiri: garis('<path d="m14.5 6-6 6 6 6"/>'),
   kanan: garis('<path d="m9.5 6 6 6-6 6"/>'),
+  turun: garis('<path d="M12 5v14M6 13l6 6 6-6"/>'),
+  naik: garis('<path d="M12 19V5M6 11l6-6 6 6"/>'),
   awas: garis('<path d="M12 4.5 21 19.5H3zM12 10v4.5M12 17v.1"/>'),
   cari: garis('<circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4.5 4.5"/>'),
 };

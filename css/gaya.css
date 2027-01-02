@@ -1,11 +1,11 @@
 /* Warna induk dari lembar Rp50.000; warna kategori dari ikonnya. */
 :root {
-  --dasar: #eaf0f4;
+  --dasar: #f2f5f8;
   --muka: #ffffff;
   --tinta: #10222f;
   --redup: #4a5f6e;
-  --garis: #cfdbe3;
-  --garis-isian: #738896;
+  --garis: #e3e9ee;
+  --garis-isian: #b9c6cf;
   --induk: #0f4c75;
   --tombol: #0f4c75;
   --tombol-tekan: #0b3a5a;
@@ -17,9 +17,11 @@
   --bahaya: #a8231b;
   --bahaya-muka: #fbe9e7;
   --hampir: #7d5200;
-  --alur: #d8e2e9;
+  --alur: #e6ecf1;
   --sorot: #0f5c90;
   --angkat: 0 6px 20px rgb(16 34 47 / .18);
+  --bayang: 0 1px 2px rgb(16 34 47 / .04), 0 6px 18px rgb(16 34 47 / .05);
+  --kartu: 1.375rem;
   --tinggi-tab: 4rem;
   color-scheme: light;
 }
@@ -29,8 +31,8 @@
     --muka: #14222d;
     --tinta: #e6eff5;
     --redup: #a0b4c2;
-    --garis: #263947;
-    --garis-isian: #6d8596;
+    --garis: #22333f;
+    --garis-isian: #3c5262;
     --induk: #0e3a58;
     --tombol: #1c6799;
     --tombol-tekan: #15507a;
@@ -44,6 +46,7 @@
     --alur: #263947;
     --sorot: #83c4ee;
     --angkat: 0 6px 20px rgb(0 0 0 / .5);
+    --bayang: none;
     color-scheme: dark;
   }
 }
@@ -111,19 +114,10 @@ main > section:first-child { padding-top: .25rem; }
 .tombol-ikon:active { background: rgb(127 160 185 / .25); }
 .tombol-ikon:disabled { opacity: .35; cursor: default; }
 
-/* Kop beranda */
-.kop { background: var(--induk); color: var(--di-induk); padding-bottom: 4.25rem; }
-.kop .kepala { min-height: 4rem; }
-.logo { display: block; flex: none; width: 38px; height: 48px; margin-right: .5rem; object-fit: contain; }
 .saldo { padding: .5rem 1rem 0; }
 .saldo span { display: block; color: var(--di-induk-redup); font-size: .9375rem; }
 .saldo strong { display: block; font-size: min(2.25rem, 12vw); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .saldo strong.panjang { font-size: min(1.625rem, 8vw); }
-/* Kartu ini naik menumpang di kop. Garis pemisahnya berupa bayangan, jadi hilang sendiri saat isinya turun baris. */
-.arus { display: flex; flex-wrap: wrap; margin-top: -4rem; border-radius: 1.25rem; background: var(--muka); box-shadow: 0 2px 10px rgb(16 34 47 / .1); overflow: hidden; }
-.arus div { flex: 1 1 auto; min-width: 8.5rem; padding: .875rem; box-shadow: -1px 0 0 var(--garis); }
-.arus dt { color: var(--redup); font-size: .875rem; }
-.arus dd { font-size: 1.125rem; font-weight: 650; }
 
 .beranda > section { padding: 1.75rem 0 0; }
 .beranda > section:first-child { padding-top: 1.75rem; }
@@ -240,7 +234,6 @@ input::placeholder { color: var(--redup); opacity: 1; }
 .kotak-cari { grid-column: 1 / -1; position: relative; }
 .kotak-cari .ikon { position: absolute; left: .75rem; top: .75rem; color: var(--redup); }
 .kotak-cari input:not([type=radio]) { padding-left: 2.75rem; }
-.hasil { margin-top: 1rem; color: var(--redup); font-size: .9375rem; font-variant-numeric: tabular-nums; }
 .hari { padding-top: 1.125rem; }
 .hari h2 { font-size: .9375rem; }
 .hari .daftar { margin-top: .375rem; }
@@ -289,3 +282,135 @@ dialog::backdrop { background: rgb(5 15 22 / .55); }
 dialog p { margin-top: .625rem; }
 dialog .tombol-grup { justify-content: flex-end; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+/* ===== Tampilan kartu: latar terang, isi dikelompokkan dalam kartu ===== */
+/* Kepala halaman menyatu dengan latar */
+.kepala { min-height: 4.25rem; padding: calc(env(safe-area-inset-top) + .25rem) 1rem 0; gap: .75rem; background: var(--dasar); color: var(--tinta); }
+.kepala h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; }
+.kepala .tombol-ikon { width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--muka); box-shadow: var(--bayang); }
+.kepala .tombol-ikon:first-child { margin-left: 0; }
+.kepala .tombol-ikon:focus-visible { outline-color: var(--sorot); outline-offset: 2px; }
+.kepala:has(.tombol-ikon:first-child) h1 { font-size: 1.25rem; }
+.kepala .tombol-ikon .ikon { width: 1.375rem; height: 1.375rem; }
+
+/* Kartu saldo */
+.kartu-saldo { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: .25rem; padding: 1.25rem; border-radius: 1.625rem; background: linear-gradient(150deg, #14608f, #0c3f63); color: #fff; box-shadow: 0 10px 24px rgb(12 63 99 / .22); }
+.kartu-saldo .saldo { padding: 0; min-width: 0; }
+.kartu-saldo .saldo span { color: #cfe3f0; }
+.kartu-saldo .saldo strong { font-size: min(2.125rem, 9.2vw); margin-top: .125rem; }
+.kartu-saldo .saldo strong.panjang { font-size: min(1.5rem, 6.6vw); }
+.kartu-saldo img { width: 60px; height: 76px; object-fit: contain; }
+.kartu-saldo dl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(8.25rem, 1fr)); gap: .625rem; margin-top: 1rem; }
+.kartu-saldo dl div { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: .5rem; padding: .75rem; border-radius: 1rem; background: rgb(255 255 255 / .12); }
+.kartu-saldo dl .ikon { width: 1.125rem; height: 1.125rem; stroke-width: 2.4; color: #8fe3b6; }
+.kartu-saldo dl div + div .ikon { color: #ffd27a; }
+.kartu-saldo dt { font-size: .8125rem; color: #cfe3f0; }
+.kartu-saldo dd { grid-column: 1 / -1; margin-top: .125rem; font-size: 1.0625rem; font-weight: 650; }
+
+/* Kartu putih */
+.kartu, .daftar, .susun > section { border-radius: var(--kartu); background: var(--muka); box-shadow: var(--bayang); }
+.beranda > section.kartu { margin-top: 1rem; padding: 1rem 1.125rem 1.125rem; }
+.beranda > section { padding-top: 1.25rem; }
+main > section + section, .ingatkan + section { border-top: 0; }
+.susun { display: grid; gap: 1rem; }
+.susun > section { min-width: 0; padding: 1.125rem; }
+.peringatan, .ingatkan { border-radius: var(--kartu); }
+.peringatan { border-color: transparent; }
+.ingatkan { border-color: transparent; box-shadow: var(--bayang); }
+.langkah li { border-radius: var(--kartu); box-shadow: var(--bayang); }
+h2 { font-weight: 700; letter-spacing: -.01em; }
+.judul-baris { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 2.75rem; margin-block: -.375rem; }
+.judul-baris .tautan { min-height: 2.75rem; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
+
+/* Pita anggaran */
+.pita-angka { margin-top: .25rem; color: var(--redup); }
+.pita-angka strong { font-size: 1.5rem; letter-spacing: -.02em; color: var(--tinta); }
+.pita { height: 1.125rem; border-radius: 1rem; }
+.pita-hari { box-shadow: 0 0 0 2px var(--muka); }
+.kaki-pita { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+.tanda-hari::before { content: ""; display: inline-block; width: 3px; height: .875em; margin-right: .5rem; border-radius: 2px; background: var(--tinta); vertical-align: -.1em; }
+.kartu h3 { margin-top: 1.125rem; padding-top: 1rem; border-top: 1px solid var(--garis); }
+.legenda { gap: .75rem; margin-bottom: 0; }
+.legenda .ikon-kategori { width: 36px; height: 36px; }
+.legenda .uang { font-weight: 600; }
+
+/* Daftar */
+.baris { min-height: 4rem; padding-inline: 1rem; }
+.baris-nama { font-weight: 600; }
+.baris .uang { font-weight: 600; }
+.daftar li + li { border-top: 0; }
+.daftar li + li .baris { box-shadow: inset 0 1px 0 var(--garis); }
+
+/* Isian dan tombol */
+input:not([type=radio]), select, .kotak-uang, .pilihan, .tombol { border-radius: .875rem; }
+.tombol { min-height: 3.125rem; }
+.saklar { border-radius: 1rem; } .saklar span { border-radius: .8125rem; }
+.pilihan { border-color: transparent; box-shadow: var(--bayang); }
+.pilihan:has(:checked) { border-color: var(--sorot); box-shadow: inset 0 0 0 1px var(--sorot); }
+.kaki { border-top: 0; }
+.batang { height: .625rem; border-radius: 1rem; } .batang > span { border-radius: 1rem; }
+.kolom-batang { border-radius: .5rem .5rem 0 0; }
+
+/* Menu bawah */
+.tab { border-top: 0; box-shadow: 0 -4px 20px rgb(16 34 47 / .07); }
+
+/* Riwayat */
+.saring { gap: .625rem; }
+.saring input:not([type=radio]), .saring select { border-color: transparent; background-color: var(--muka); box-shadow: var(--bayang); }
+.saring select { font-size: .9375rem; font-weight: 600; }
+.ringkas { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .625rem; margin-top: 1.125rem; }
+.ringkas > p:first-child { grid-column: 1 / -1; color: var(--redup); font-size: .875rem; }
+.ringkas .kartu { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: .375rem; padding: .75rem .875rem; border-radius: 1rem; }
+.ringkas .ikon { width: 1rem; height: 1rem; stroke-width: 2.6; color: var(--masuk); }
+.ringkas .ikon:has(path[d^="M12 19"]) { color: var(--hampir); }
+.ringkas span { color: var(--redup); font-size: .8125rem; }
+.ringkas strong { grid-column: 1 / -1; font-size: 1.0625rem; font-weight: 700; }
+.hari { padding-top: 1.25rem; }
+.hari h2 { color: var(--redup); font-size: .875rem; font-weight: 600; letter-spacing: 0; }
+
+/* Tambah */
+.kotak-uang.besar { padding-left: 1.125rem; border-color: transparent; border-radius: var(--kartu); font-size: 2.125rem; letter-spacing: -.02em; box-shadow: var(--bayang); }
+.kotak-uang.besar input { min-height: 5rem; }
+.kotak-uang.besar:has([aria-invalid=true]) { border-color: var(--bahaya); }
+.kartu-isian { margin-top: 1.25rem; overflow: hidden; }
+.kartu-isian .isian { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 1rem; margin: 0; padding-left: 1.125rem; }
+.kartu-isian .isian + .isian { box-shadow: inset 0 1px 0 var(--garis); }
+.kartu-isian .isian > label { margin: 0; }
+.kartu-isian .isian > label .redup { font-size: .8125rem; font-weight: 400; }
+.kartu-isian input:not([type=radio]) { min-height: 3.75rem; padding-inline: 0 1.125rem; border: 0; background: none; text-align: right; outline: none; }
+.kartu-isian .isian:focus-within { outline: 2px solid var(--sorot); outline-offset: -2px; border-radius: var(--kartu); }
+.kartu-isian .salah { grid-column: 1 / -1; margin: 0 1.125rem .875rem 0; }
+
+/* Anggaran */
+.kartu-total { padding: 1.125rem; }
+.kartu-total .batang { --k: var(--sorot); height: .875rem; margin: .875rem 0 .625rem; }
+.kartu-total .batang.penuh { --k: var(--bahaya); }
+.kartu-total + .daftar { margin-top: 1rem; }
+.batang > span[style="width:0.00%"], .batang > span[style="width:0%"] { min-width: 0; }
+
+/* Grafik */
+.pilih-bulan { margin: 0 0 1rem; padding: .125rem; border-radius: 3rem; background: var(--muka); box-shadow: var(--bayang); }
+.pilih-bulan p { font-size: 1rem; }
+.pilih-bulan .tombol-ikon { border-radius: 50%; }
+.batang-daftar { gap: 1.125rem; }
+.batang-daftar li { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .375rem .75rem; }
+.batang-daftar .ikon-kategori { grid-row: span 2; width: 40px; height: 40px; }
+.batang-daftar .batang { grid-column: 2 / -1; height: .625rem; }
+.batang-daftar .uang { font-weight: 600; } .batang-daftar .persen { font-weight: 400; }
+
+/* Tanggal rata kanan juga di iPhone */
+.kartu-isian input::-webkit-date-and-time-value { text-align: right; }
+main > section > p + .tombol { margin-top: .875rem; }
+
+/* HP sempit */
+@media (max-width: 23.4375rem) {
+  .kartu-saldo { padding: 1.125rem 1rem; }
+  .kartu-saldo .saldo strong { font-size: 8vw; }
+  .kartu-saldo .saldo strong.panjang { font-size: 6.2vw; }
+  .kartu-saldo img { width: 46px; height: 58px; }
+  .kartu-saldo dl { grid-template-columns: repeat(auto-fit, minmax(7.75rem, 1fr)); gap: .5rem; }
+  .kartu-saldo dl div { column-gap: .3rem; padding: .75rem .625rem; }
+  .kartu-saldo dl .ikon { width: 1rem; }
+  .kartu-saldo dt { font-size: .75rem; white-space: nowrap; }
+  .pilihan { gap: .5rem; padding-inline: .625rem; font-size: .9375rem; }
+}
