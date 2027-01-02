@@ -20,12 +20,6 @@
   --alur: #d8e2e9;
   --sorot: #0f5c90;
   --angkat: 0 6px 20px rgb(16 34 47 / .18);
-  --ikon-garis: #4f6472;
-  --ikon-1: #cbd7df;
-  --ikon-2: #f4f7f9;
-  --ikon-aktif-garis: #10324a;
-  --ikon-aktif-1: #f7b733;
-  --ikon-aktif-2: #fff2cf;
   --tinggi-tab: 4rem;
   color-scheme: light;
 }
@@ -50,12 +44,6 @@
     --alur: #263947;
     --sorot: #83c4ee;
     --angkat: 0 6px 20px rgb(0 0 0 / .5);
-    --ikon-garis: #93a9b8;
-    --ikon-1: #3a5264;
-    --ikon-2: #1d303d;
-    --ikon-aktif-garis: #ffe9b8;
-    --ikon-aktif-1: #d9961a;
-    --ikon-aktif-2: #5a4519;
     color-scheme: dark;
   }
 }
@@ -284,14 +272,10 @@ input::placeholder { color: var(--redup); opacity: 1; }
 .tab a[aria-current] { color: var(--tautan); font-weight: 700; }
 .tab-tambah .ikon { box-sizing: content-box; padding: .1875rem .875rem; margin-top: -.1875rem; border-radius: .625rem; background: var(--tombol); color: var(--di-induk); stroke-width: 2.2; }
 .tab a.tab-tambah { color: var(--tinta); }
-/* Ikon menu dua warna, emas saat halamannya dibuka. */
-.ikon-menu { --g: var(--ikon-garis); --a: var(--ikon-1); --b: var(--ikon-2); width: 2rem; height: 2rem; margin: -.125rem 0; stroke: var(--g); stroke-width: 1.6; }
-.tab a[aria-current] .ikon-menu { --g: var(--ikon-aktif-garis); --a: var(--ikon-aktif-1); --b: var(--ikon-aktif-2); }
-.ikon-menu .i1 { fill: var(--a); }
-.ikon-menu .i2 { fill: var(--b); }
-.ikon-menu .tepi { stroke-width: 4.8; stroke-linecap: butt; }
-.ikon-menu .pita { stroke: var(--a); stroke-width: 1.9; stroke-linecap: butt; }
-.ikon-menu .sela { fill: var(--muka); stroke: var(--muka); stroke-width: 4.2; }
+.ikon-menu { width: 1.75rem; height: 1.75rem; fill: currentColor; stroke: none; }
+.tab a:not([aria-current]) .ikon-menu { opacity: .72; }
+.ikon-menu .lubang { fill: var(--muka); }
+.ikon-menu .jarum { fill: none; stroke: var(--muka); stroke-width: 2.8; }
 
 /* Kabar dan dialog */
 #kabar { position: fixed; inset: auto 0 calc(var(--tinggi-tab) + env(safe-area-inset-bottom) + .75rem); z-index: 5; display: grid; justify-items: center; padding: 0 1rem; pointer-events: none; }

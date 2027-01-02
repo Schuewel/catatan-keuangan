@@ -24,37 +24,13 @@ export const ikon = {
   cari: garis('<circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4.5 4.5"/>'),
 };
 
-// Ikon menu bawah: .i1 isi utama, .i2 isi terang, .sela jarak antarbagian, .pita garis tebal berwarna.
-// Warnanya diatur di gaya.css.
-const isian = (isi) => new Aman(`<svg class="ikon ikon-menu" viewBox="0 0 32 32" aria-hidden="true" focusable="false">${isi}</svg>`);
+// Ikon menu bawah: bentuk padat satu warna, mengikuti warna tulisannya. .lubang dan .jarum sewarna latar menu.
+const padat = (isi) => new Aman(`<svg class="ikon ikon-menu" viewBox="0 0 32 32" aria-hidden="true" focusable="false">${isi}</svg>`);
 export const ikonMenu = {
-  // Rumah bercerobong
-  beranda: isian(`<path class="i2" d="M22 11V5.3a1 1 0 0 1 1-1h2.2a1 1 0 0 1 1 1V14"/>
-    <path class="i2" d="M6 14v13a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V14L16 5.5z"/>
-    <path class="i1" d="M12.3 29v-5.3a3.7 3.7 0 0 1 7.4 0V29z"/>
-    <path class="i1" d="M14.5 3.6 2.7 13.7a2 2 0 0 0 2.6 3L16 7.6l10.7 9.1a2 2 0 0 0 2.6-3L17.5 3.6a2.3 2.3 0 0 0-3 0z"/>
-    <circle class="i1" cx="16" cy="14.6" r="2.1"/>`),
-  // Jam dan struk
-  riwayat: isian(`<path class="tepi" d="M13.5 27a10.3 10.3 0 1 1 8.6-16"/><path class="pita" d="M13.5 27a10.3 10.3 0 1 1 8.6-16"/>
-    <path class="i1" d="M25.3 14.3 18.7 12.3l5.6-4.5z"/>
-    <rect class="i1" x="10.6" y="1.4" width="5.8" height="2.8" rx="1"/>
-    <path d="M13.5 11.3v5.5l-2.7 2.5"/>
-    <path class="sela" d="M17.3 17.3h11.2v12.2H17.3z"/>
-    <path class="i2" d="M17 18.3a1.5 1.5 0 0 1 1.5-1.5h10a1.5 1.5 0 0 1 1.5 1.5v10.6a1.5 1.5 0 0 1-1.5 1.5h-10a1.5 1.5 0 0 1-1.5-1.5z"/>
-    <path d="M20.3 20.7h6.4M20.3 23.7h6.4M20.3 26.7h3.6"/>`),
-  // Kantong uang, koin, dan sasaran
-  anggaran: isian(`<circle class="i1" cx="13.5" cy="6.7" r="5"/><path d="m12 7.9 3-3"/>
-    <path class="i2" d="M6.7 13.5C3.4 16.2 1.8 19.2 1.8 22.5c0 4.6 3.7 7 11.7 7s11.7-2.4 11.7-7c0-3.3-1.6-6.3-4.9-9z"/>
-    <path class="i2" d="M5 10h17c1 0 1.5 1 .9 1.8l-1.3 1.7a1.5 1.5 0 0 1-1.2.6H6.6a1.5 1.5 0 0 1-1.2-.6l-1.3-1.7C3.5 11 4 10 5 10z"/>
-    <circle class="sela" cx="23.7" cy="23.3" r="5.8"/><circle class="i1" cx="23.7" cy="23.3" r="6"/><circle class="i2" cx="23.7" cy="23.3" r="2.7"/>
-    <path d="m23.7 23.3 6.3-6.3"/>`),
-  // Batang dan garis naik
-  grafik: isian(`<path class="i2" d="M3.8 28.8v-5.3a1.2 1.2 0 0 1 1.2-1.2h2.3a1.2 1.2 0 0 1 1.2 1.2v5.3z"/>
-    <path class="i1" d="M10.4 28.8V17.6a1.2 1.2 0 0 1 1.2-1.2h2.3a1.2 1.2 0 0 1 1.2 1.2v11.2z"/>
-    <path class="i2" d="M17 28.8v-8.6a1.2 1.2 0 0 1 1.2-1.2h2.3a1.2 1.2 0 0 1 1.2 1.2v8.6z"/>
-    <path class="i1" d="M23.6 28.8V13.4a1.2 1.2 0 0 1 1.2-1.2h2.3a1.2 1.2 0 0 1 1.2 1.2v15.4z"/>
-    <path d="M1.8 28.8h28.4M4 16.2c2.7-3.3 5.2-5.9 8-5.2 3.2.8 6.3 2.6 11.3-3.6"/>
-    <circle class="i1" cx="25" cy="5.2" r="2.7"/>`),
+  beranda: padat('<path d="M14.5 3.7 3.3 13.3c-1.2 1-.6 2.9 1 2.9H6v10.3A2.5 2.5 0 0 0 8.5 29h15a2.5 2.5 0 0 0 2.5-2.5V16.2h1.7c1.6 0 2.2-1.9 1-2.9L17.5 3.7a2.3 2.3 0 0 0-3 0z"/><path class="lubang" d="M12.8 29v-5.8a3.2 3.2 0 0 1 6.4 0V29z"/>'),
+  riwayat: padat('<circle cx="16" cy="16" r="13"/><path class="jarum" d="M16 8.8v7.7l4.8 3"/>'),
+  anggaran: padat('<path d="M6.5 8.2 20.4 3.2a2.4 2.4 0 0 1 3.2 2.2v2.8z"/><rect x="3" y="9.8" width="26" height="19.2" rx="3.6"/><path class="lubang" d="M29.5 16h-5.8a3.4 3.4 0 0 0 0 6.8h5.8z"/><circle cx="24.3" cy="19.4" r="1.5"/>'),
+  grafik: padat('<rect x="3.5" y="17" width="7" height="12" rx="1.8"/><rect x="12.5" y="10.5" width="7" height="18.5" rx="1.8"/><rect x="21.5" y="3.5" width="7" height="25.5" rx="1.8"/>'),
 };
 
 // Gambar kategori. Namanya selalu tertulis di sebelahnya, jadi alt dikosongkan.
