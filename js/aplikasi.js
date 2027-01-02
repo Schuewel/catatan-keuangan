@@ -1,6 +1,6 @@
 import * as I from './inti.js';
 import * as D from './simpanan.js';
-import { gambarKategori, html, ikon } from './html.js';
+import { gambarKategori, html, ikon, ikonMenu } from './html.js';
 
 const { rupiah } = I;
 const layar = document.querySelector('#layar');
@@ -28,11 +28,11 @@ const idBaru = () => crypto.randomUUID?.() ?? `${Date.now().toString(36)}-${Math
 /* ---------- Perpindahan halaman ---------- */
 
 const TAB = [
-  ['beranda', 'Beranda', ikon.beranda],
-  ['riwayat', 'Riwayat', ikon.riwayat],
+  ['beranda', 'Beranda', ikonMenu.beranda],
+  ['riwayat', 'Riwayat', ikonMenu.riwayat],
   ['tambah', 'Tambah', ikon.tambah],
-  ['anggaran', 'Anggaran', ikon.anggaran],
-  ['grafik', 'Grafik', ikon.grafik],
+  ['anggaran', 'Anggaran', ikonMenu.anggaran],
+  ['grafik', 'Grafik', ikonMenu.grafik],
 ];
 
 const ruteSekarang = () => location.hash.replace(/^#\/?/, '') || 'beranda';
@@ -176,8 +176,8 @@ function halamanBeranda() {
       ${ingatkan && html`<div class="ingatkan"><p>${p.cadanganTerakhir ? `Cadangan terakhir ${tanggalKalimat(p.cadanganTerakhir)}.` : 'Catatanmu belum pernah dicadangkan.'} Kalau data browser terhapus, catatan yang belum dicadangkan ikut hilang.</p><button class="tombol" type="button" data-aksi="ekspor">Ekspor sekarang</button></div>`}
       ${S.transaksi.length === 0
         ? html`<section class="mulai"><h2>Mulai mencatat</h2>
-            <ol><li><strong>Isi saldo awal.</strong> Jumlahkan uang tunai, rekening, dan e-wallet yang kamu punya sekarang. <a class="tautan" href="#/pengaturan">${saldoAwal() ? 'Ubah saldo awal' : 'Isi saldo awal'}</a></li>
-            <li><strong>Catat transaksi pertama.</strong> Cukup nominal dan kategori, sisanya boleh kosong. <a class="tautan" href="#/tambah">Tambah transaksi</a></li></ol></section>`
+            <ol class="langkah"><li>${gambarKategori('tabungan')}<strong>Isi saldo awal</strong><p>Jumlahkan uang tunai, rekening, dan e-wallet yang kamu punya sekarang.</p><a class="tombol ${!saldoAwal() && 'utama'}" href="#/pengaturan">${saldoAwal() ? 'Ubah saldo awal' : 'Isi saldo awal'}</a></li>
+            <li>${gambarKategori('tagihan')}<strong>Catat transaksi pertama</strong><p>Cukup nominal dan kategori, sisanya boleh kosong.</p><a class="tombol ${saldoAwal() > 0 && 'utama'}" href="#/tambah">Tambah transaksi</a></li></ol></section>`
         : html`${pitaBulan(anggaran, bulan)}
           <section aria-labelledby="j-akhir"><h2 id="j-akhir">Transaksi terakhir</h2>
           <ul class="daftar">${terakhir.map((t) => barisTransaksi(t, { tanggal: true }))}</ul>
